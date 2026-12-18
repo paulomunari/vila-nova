@@ -27,21 +27,23 @@ canvas{display:block;position:fixed;inset:0}
 .m{display:block;width:100%;height:3px;background:#ffffff22;border-radius:2px;margin-top:3px;overflow:hidden}.m i{display:block;height:100%;width:0;background:#5cc35c;transition:width .4s}
 #rci{display:flex;gap:5px;align-items:flex-end;height:26px}.rb{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:26px;gap:1px}.rb div{width:9px;border-radius:3px}.rb b{font-size:9px;line-height:9px;opacity:.8}
 @media (max-width:700px){.stat{min-width:58px;padding:4px 7px;font-size:12px}.stat small{font-size:9px}}
-#dock{position:fixed;bottom:8px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;max-width:calc(100% - 16px)}
+#dock{position:fixed;bottom:8px;left:8px;right:8px;margin-inline:auto;width:fit-content;display:flex;flex-direction:column;align-items:center;gap:6px;max-width:calc(100% - 16px)}
 .bar{display:flex;gap:5px;background:rgba(18,26,38,.93);padding:6px;border-radius:16px;box-shadow:0 4px 14px #0007;max-width:100%;overflow-x:auto}
-.bar button{position:relative;border:0;border-radius:11px;background:#2a3850;color:#fff;min-width:60px;padding:5px 6px 4px;font-size:11px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;flex:none}
+.bar button{white-space:nowrap;position:relative;border:0;border-radius:11px;background:#2a3850;color:#fff;min-width:60px;padding:5px 6px 4px;font-size:11px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;flex:none}
 .bar button b{font-size:20px;line-height:23px}
 .bar button.on{background:#f0b429;color:#222}
 .bar button:disabled{opacity:.35;cursor:default}
+@media (max-width:1000px){.bar{padding:4px;gap:4px;border-radius:13px}.bar button{min-width:54px;padding:4px 8px 3px}}
 .bar button .dot{position:absolute;top:3px;right:5px;width:8px;height:8px;border-radius:50%;background:#ff4d4d}
 #desc{font-size:12px;background:rgba(18,26,38,.9);padding:4px 10px;border-radius:9px;max-width:100%;text-align:center}
 #sub:empty{display:none}
 #msg{position:fixed;top:62px;left:50%;transform:translateX(-50%);background:#f0b429;color:#222;padding:8px 14px;border-radius:10px;font-weight:600;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;text-align:center;max-width:90%}
 #cost{position:fixed;pointer-events:none;background:#111c;padding:3px 8px;border-radius:8px;font-size:13px;font-weight:700;display:none}
 .panel{position:fixed;right:8px;top:60px;background:rgba(18,26,38,.95);border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.7;display:none;width:270px;max-height:calc(100% - 170px);overflow-y:auto;box-shadow:0 4px 18px #0008;z-index:5}
-.panel h3{font-size:15px;margin-bottom:4px;display:flex;justify-content:space-between}
+/* barra de rolagem própria (a do Windows é grossa e com setas): trilho fino, arrastável */.panel,.bar{scrollbar-width:none}.panel::-webkit-scrollbar,.bar::-webkit-scrollbar{display:none}.sb{position:fixed;z-index:6;border-radius:3px;background:#ffffff14;display:none;touch-action:none}.sb i{position:absolute;border-radius:3px;background:#ffffff59;transition:background .15s}.sb:hover i,.sb.drag i{background:#f0b429}.sb.v{width:5px}.sb.v i{left:0;right:0}.sb.h{height:4px}.sb.h i{top:0;bottom:0}.bar.ov{padding-bottom:11px}
+.panel h3{font-size:15px;margin:-12px -14px 4px;padding:12px 14px 2px;display:flex;justify-content:space-between;position:sticky;top:-12px;background:#121a26;z-index:1}
 .panel h3 span{cursor:pointer;opacity:.7}
-#sugl[hidden]{display:none}#helpp .hh{display:flex;justify-content:space-between;gap:8px}#helpx{cursor:pointer;opacity:.7}#helpp h1{font-size:15px;line-height:1.35}#helpp h2{font-size:13px;margin-top:8px}#helpp p{margin:5px 0;line-height:1.5}#helpp ol{padding-left:18px;line-height:1.5}#helpp li{margin:4px 0}
+#sugl[hidden]{display:none}#helpp .hh{display:flex;justify-content:space-between;gap:8px;position:sticky;top:-12px;margin:-12px -14px 4px;padding:12px 14px 4px;background:#121a26;z-index:1}#helpx{cursor:pointer;opacity:.7}#helpp h1{font-size:15px;line-height:1.35}#helpp h2{font-size:13px;margin-top:8px}#helpp p{margin:5px 0;line-height:1.5}#helpp ol{padding-left:18px;line-height:1.5}#helpp li{margin:4px 0}
 .panel input{width:100%;accent-color:#f0b429}
 .row{display:flex;justify-content:space-between}
 #top{top:calc(8px + env(safe-area-inset-top));left:calc(8px + env(safe-area-inset-left));right:calc(8px + env(safe-area-inset-right))}
@@ -59,7 +61,7 @@ canvas{display:block;position:fixed;inset:0}
  #fs{display:flex}
  #desc{font-size:11px;padding:3px 8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
  .bar{padding:4px;gap:4px;border-radius:13px}
- .bar button{min-width:54px;font-size:10px;padding:4px 4px 3px}
+ .bar button{min-width:54px;font-size:10px;padding:4px 8px 3px}
  .bar button b{font-size:19px;line-height:21px}
  .panel{left:8px;right:8px;width:auto;max-height:calc(100% - 230px);font-size:13px}
  #msg{font-size:13px;padding:7px 12px}
@@ -372,8 +374,27 @@ const togglePanel=(id)=>{placeUI();const p=$(id),o=p.style.display=='block';docu
 $('taxbtn').onclick=()=>togglePanel('taxp');$('happy').onclick=()=>togglePanel('taxp');
 $('pop').onclick=$('jobs').onclick=$('dem').onclick=()=>{togglePanel('cityp');if($('cityp').style.display=='block')cityUI()};
 $('pow').onclick=()=>{view=view==1?0:1;viewLabel()};$('wat').onclick=()=>{view=view==2?0:2;viewLabel()};$('money').onclick=()=>togglePanel('taxp');$('taxx').onclick=()=>togglePanel('taxp');
-let tt;function placeUI(){const b=$('top').getBoundingClientRect().bottom+6;$('msg').style.top=b+'px';document.querySelectorAll('.panel').forEach(p=>p.style.top=b+'px')}
+let tt;function placeUI(){const b=$('top').getBoundingClientRect().bottom+6;$('msg').style.top=b+'px';const dk=$('dock').getBoundingClientRect().top;document.querySelectorAll('.panel').forEach(p=>{p.style.top=b+'px';p.style.maxHeight=Math.max(160,dk-b-8)+'px'})}
 addEventListener('resize',()=>setTimeout(placeUI,50));
+// barra de rolagem própria para painéis (vertical) e barras de ferramentas (horizontal)
+const SBS=[...document.querySelectorAll('.panel')].map(e=>[e,0]).concat([...document.querySelectorAll('.bar')].map(e=>[e,1])).map(([e,h])=>{
+  const t=document.createElement('div');t.className='sb '+(h?'h':'v');const th=document.createElement('i');t.append(th);document.body.append(t);
+  const pos=(c)=>{const r=t.getBoundingClientRect(),L=h?r.width:r.height,k=h?e.scrollWidth-e.clientWidth:e.scrollHeight-e.clientHeight,tl=Math.max(24,L*(h?e.clientWidth/e.scrollWidth:e.clientHeight/e.scrollHeight));
+    return {L,k,tl,at:(c-(h?r.left:r.top)-tl/2)/(L-tl)*k}};
+  let dg=null;
+  t.addEventListener('pointerdown',v=>{v.preventDefault();v.stopPropagation();try{t.setPointerCapture(v.pointerId)}catch(_){}t.classList.add('drag');
+    const c=h?v.clientX:v.clientY,q=pos(c),r=th.getBoundingClientRect(),a=h?r.left:r.top,b=h?r.right:r.bottom;
+    if(c<a||c>b){if(h)e.scrollLeft=q.at;else e.scrollTop=q.at}dg={c,s:h?e.scrollLeft:e.scrollTop}});
+  t.addEventListener('pointermove',v=>{if(!dg)return;const q=pos(0),d=((h?v.clientX:v.clientY)-dg.c)/(q.L-q.tl)*q.k;if(h)e.scrollLeft=dg.s+d;else e.scrollTop=dg.s+d});
+  const up=()=>{dg=null;t.classList.remove('drag')};t.addEventListener('pointerup',up);t.addEventListener('pointercancel',up);
+  return {e,h,t,th}});
+function sbUI(){for(const {e,h,t,th} of SBS){const k=h?e.scrollWidth-e.clientWidth:e.scrollHeight-e.clientHeight,vis=k>2&&getComputedStyle(e).display!='none';
+    if(h)e.classList.toggle('ov',vis);t.style.display=vis?'block':'none';if(!vis)continue;const r=e.getBoundingClientRect();
+    if(h){Object.assign(t.style,{left:r.left+14+'px',width:r.width-28+'px',top:r.bottom-8+'px'});const L=r.width-28,tl=Math.max(24,L*e.clientWidth/e.scrollWidth);Object.assign(th.style,{width:tl+'px',left:(L-tl)*e.scrollLeft/k+'px'})}
+    else{const hd=e.querySelector('h3,.hh'),top=r.top+(hd?hd.offsetHeight-4:12);Object.assign(t.style,{left:r.right-9+'px',top:top+'px',height:r.bottom-12-top+'px'});const L=r.bottom-12-top,tl=Math.max(24,L*e.clientHeight/e.scrollHeight);Object.assign(th.style,{height:tl+'px',top:(L-tl)*e.scrollTop/k+'px'})}}}
+document.addEventListener('scroll',sbUI,true);addEventListener('resize',sbUI);setInterval(sbUI,200);
+// a roda do mouse rola a barra de ferramentas para os lados
+for(const e of document.querySelectorAll('.bar'))e.addEventListener('wheel',v=>{if(e.scrollWidth<=e.clientWidth||Math.abs(v.deltaX)>Math.abs(v.deltaY))return;v.preventDefault();e.scrollLeft+=v.deltaY},{passive:false});
 function toast(m){placeUI();const e=$('msg');e.textContent=m;e.style.opacity=1;clearTimeout(tt);tt=setTimeout(()=>e.style.opacity=0,3000)}
 function viewLabel(){const v=VIEWS[view];$('view').textContent=innerWidth<700?v.split(' ')[0]:v;$('view').title='Mapa: '+v}
 $('view').onclick=()=>{view=(view+1)%VIEWS.length;viewLabel()};
