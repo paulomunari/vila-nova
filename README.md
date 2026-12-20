@@ -20,4 +20,4 @@ Um único arquivo HTML, sem dependências.
 
 ## Licença
 
-[PolyForm Noncommercial 1.0.0](LICENSE.md): uso, estudo e modificação livres para fins **não comerciais**. Vender, revender ou usar comercialmente exige autorização do autor ([contato@paulomunari.com.br](mailto:contato@paulomunari.com.br)).
+[PolyForm Internal Use 1.0.0](LICENSE.md): qualquer pessoa ou empresa pode usar e modificar, inclusive no trabalho. Não é permitido vender nem redistribuir cópias, originais ou modificadas. Sem garantia: o autor não responde por danos causados pelo uso. Resumo nos [termos de uso](https://paulomunari.com.br/termos/).
