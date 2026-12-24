@@ -9,7 +9,9 @@ Jogo de construção de cidade isométrico que roda no navegador, no PC e no cel
 [![Vila Nova](screenshot.jpg)](https://paulomunari.com.br/vila-nova/)
 
 - Zonas residenciais, comerciais e industriais que crescem e evoluem
+- Cinco mapas: Vale do Rio, Lagos, Litoral, Ilhas e Deserto, liberados conforme o recorde de população
 - Ruas com carros, ônibus, pedestres e engarrafamentos
+- Pontes para cruzar a água e avenidas para o trânsito pesado
 - Energia, água, serviços, impostos e desbloqueios por população
 - Conquistas e desastres (terremoto, tornado, meteoro e enchente)
 - Música e efeitos sonoros gerados no próprio jogo
@@ -17,6 +19,16 @@ Jogo de construção de cidade isométrico que roda no navegador, no PC e no cel
 - Em português, inglês e espanhol (botão 🌐 ou `?lang=en` / `?lang=es`)
 
 Um único arquivo HTML, sem dependências.
+
+## Mapas
+
+| Lagos | Litoral |
+|---|---|
+| ![Lagos](img/lagos.jpg) | ![Litoral](img/litoral.jpg) |
+| **Ilhas** | **Deserto** |
+| ![Ilhas](img/ilhas.jpg) | ![Deserto](img/deserto.jpg) |
+
+![Escolha do mapa ao criar uma cidade](img/mapas.jpg)
 
 ## Licença
 
