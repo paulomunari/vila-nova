@@ -79,11 +79,12 @@ canvas{display:block;position:fixed;inset:0}
 @media (max-width:900px){#sig{display:none}}
 #title,#lang{gap:.35em}
 .lopt{display:flex;align-items:center;gap:10px;padding:8px 10px;margin:4px 0;border-radius:10px;background:#ffffff0d;cursor:pointer}.lopt:hover{background:#ffffff1f}.lopt.on{background:#f0b42933;outline:1px solid #f0b429}.lopt b{font-size:12px;opacity:.6;width:22px}
+.mapc{display:flex;gap:9px;align-items:center;width:100%;text-align:left;border:0;border-radius:10px;background:#ffffff0d;color:#fff;padding:6px 8px;margin:5px 0;cursor:pointer;font:inherit;line-height:1.3}.mapc:hover{background:#ffffff1f}.mapc.on{background:#f0b42933;outline:1px solid #f0b429}.mapc:disabled{cursor:default;opacity:.5}.mapc:disabled img{filter:grayscale(1)}.mapc img{flex:none}.mapc b,.mapc small{display:block}.mapc small{font-size:11px;opacity:.75}
 .neg{color:#ff8a8a}.pos{color:#8f8}
 .nov li p{margin:0 0 6px}</style>
 </head>
 <body>
-<div class="panel nt" id="helpp"><div class="hh"><h1>Vila Nova: jogo de construir cidade</h1><span id="helpx" role="button" tabindex="0">✕</span></div><div id="helpb"><p>Jogo de cidade grátis, direto no navegador, no PC ou no celular. Não precisa instalar nem criar conta.</p><h2>Como jogar</h2><ol><li>Abra uma rua e marque ao lado dela as zonas residenciais, comerciais e industriais. Os prédios se constroem sozinhos.</li><li>Leve energia e água até as zonas, senão a cidade para de crescer.</li><li>Veja na demanda (R, C e I) o que a cidade está pedindo.</li><li>Ajuste os impostos: altos rendem mais, mas deixam os moradores menos felizes.</li><li>Construa escolas, hospitais, polícia e bombeiros. Novos prédios são liberados conforme a população aumenta.</li></ol><p>O jogo salva sozinho no navegador, e você pode ter várias cidades. No computador, a barra de espaço pausa.</p></div><div id="helpm" data-nosnippet></div></div>
+<div class="panel nt" id="helpp"><div class="hh"><h1>Vila Nova: jogo de construir cidade</h1><span id="helpx" role="button" tabindex="0">✕</span></div><div id="helpb"><p>Jogo de cidade grátis, direto no navegador, no PC ou no celular. Não precisa instalar nem criar conta.</p><h2>Como jogar</h2><ol><li>Abra uma rua e marque ao lado dela as zonas residenciais, comerciais e industriais. Os prédios se constroem sozinhos.</li><li>Leve energia e água até as zonas, senão a cidade para de crescer.</li><li>Veja na demanda (R, C e I) o que a cidade está pedindo.</li><li>Ajuste os impostos: altos rendem mais, mas deixam os moradores menos felizes.</li><li>Construa escolas, hospitais, polícia e bombeiros. Novos prédios são liberados conforme a população aumenta.</li><li>Atravesse a água com pontes e troque as ruas cheias por avenidas. Cidades maiores também liberam novos mapas, em 📁 Cidades.</li></ol><p>O jogo salva sozinho no navegador, e você pode ter várias cidades. No computador, a barra de espaço pausa.</p></div><div id="helpm" data-nosnippet></div></div>
 <canvas id="c"></canvas>
 <div id="top" data-nosnippet>
   <div class="grp">
@@ -138,7 +139,7 @@ const LANGS=['pt','en','es'];
 const LANG=(()=>{const q=new URLSearchParams(location.search).get('lang');if(LANGS.includes(q))return q;try{const v=localStorage.getItem('vn_lang');if(LANGS.includes(v))return v}catch(e){}
   return 'pt'})();
 const LOC={pt:'pt-BR',en:'en-US',es:'es-ES'}[LANG];
-const TR_D=[["Vila Nova: jogo grátis de construir cidade | Paulo Munari", "Vila Nova: free city-building game | Paulo Munari", "Vila Nova: juego gratis de construir ciudades | Paulo Munari"], ["Como jogar", "How to play", "Cómo jugar"], ["Vila Nova", "Vila Nova", "Vila Nova"], ["Velocidade (Espaço pausa)", "Speed (Space pauses)", "Velocidad (Espacio pausa)"], ["Impostos e orçamento", "Taxes & budget", "Impuestos y presupuesto"], ["Detalhes da cidade", "City details", "Detalles de la ciudad"], ["Dinheiro (saldo/dia)", "Money (net/day)", "Dinero (saldo/día)"], ["População", "Population", "Población"], ["Empregos", "Jobs", "Empleos"], ["O que afeta a felicidade", "What affects happiness", "Qué afecta a la felicidad"], ["Felicidade", "Happiness", "Felicidad"], ["Mostrar mapa de energia", "Show power map", "Mostrar mapa de energía"], ["Energia", "Power", "Energía"], ["Mostrar mapa de água", "Show water map", "Mostrar mapa de agua"], ["Água", "Water", "Agua"], ["Demanda", "Demand", "Demanda"], ["Trocar mapa de informações", "Switch info map", "Cambiar mapa de información"], ["Mapa:", "Map:", "Mapa:"], ["Som", "Sound", "Sonido"], ["Música", "Music", "Música"], ["Desligar música", "Turn music off", "Apagar la música"], ["Ligar música", "Turn music on", "Encender la música"], ["Conquistas e desastres", "Achievements & disasters", "Logros y desastres"], ["Minhas cidades", "My cities", "Mis ciudades"], ["Tela cheia", "Fullscreen", "Pantalla completa"], ["Impostos", "Taxes", "Impuestos"], ["Cidades", "Cities", "Ciudades"], ["Idioma", "Language", "Idioma"], ["sem usina", "no power plant", "sin central"], ["sem água", "no water", "sin agua"], ["Dia", "Day", "Día"], ["dia", "day", "día"], ["Terreno", "Land", "Terreno"], ["Rua", "Road", "Calle"], ["Residencial", "Residential", "Residencial"], ["Comercial", "Commercial", "Comercial"], ["Industrial", "Industrial", "Industrial"], ["Parque", "Park", "Parque"], ["Rio", "River", "Río"], ["Árvores", "Trees", "Árboles"], ["Praça", "Plaza", "Plaza"], ["Escola", "School", "Escuela"], ["Usina", "Power plant", "Central eléctrica"], ["Fiação", "Power line", "Tendido eléctrico"], ["Caixa d'água", "Water tower", "Depósito de agua"], ["Hospital", "Hospital", "Hospital"], ["Gerador", "Generator", "Generador"], ["Usina solar", "Solar plant", "Planta solar"], ["Polícia", "Police", "Policía"], ["Bombeiros", "Fire station", "Bomberos"], ["Universidade", "University", "Universidad"], ["Shopping", "Mall", "Centro comercial"], ["Estádio", "Stadium", "Estadio"], ["Escombros", "Rubble", "Escombros"], ["Encanamento", "Water pipe", "Tubería"], ["Bomba d'água", "Water pump", "Bomba de agua"], ["Ponto de ônibus", "Bus stop", "Parada de autobús"], ["Zonas", "Zones", "Zonas"], ["Ruas", "Roads", "Calles"], ["Energia/Água", "Power/Water", "Energía/Agua"], ["Serviços", "Services", "Servicios"], ["Lazer", "Leisure", "Ocio"], ["Mover", "Move", "Mover"], ["Inspecionar", "Inspect", "Inspeccionar"], ["Demolir", "Demolish", "Demoler"], ["Moradias. Crescem com empregos, energia, água e bairros agradáveis.", "Homes. They grow with jobs, power, water and pleasant neighborhoods.", "Viviendas. Crecen con empleo, energía, agua y barrios agradables."], ["Lojas e escritórios. Precisam de moradores por perto.", "Shops and offices. They need residents nearby.", "Tiendas y oficinas. Necesitan vecinos cerca."], ["Fábricas: muitos empregos, mas poluem. Deixe longe das casas.", "Factories: lots of jobs, but they pollute. Keep them away from homes.", "Fábricas: mucho empleo, pero contaminan. Mantenlas lejos de las casas."], ["Arraste para fazer ruas, com calçadas. Zonas precisam de rua a até 2 quadrados.", "Drag to build roads with sidewalks. Zones need a road within 2 tiles.", "Arrastra para hacer calles con aceras. Las zonas necesitan una calle a 2 casillas como máximo."], ["Ponto de ônibus (encostado na rua): ônibus passam e param nele. Menos carros e menos trânsito num raio de 6.", "Bus stop (next to a road): buses pass by and stop here. Fewer cars and less traffic within 6 tiles.", "Parada de autobús (junto a una calle): los autobuses pasan y paran aquí. Menos coches y menos tráfico en un radio de 6."], ["Gerador a diesel: 150 de energia. Barato, mas polui bastante.", "Diesel generator: 150 power. Cheap, but pollutes a lot.", "Generador diésel: 150 de energía. Barato, pero contamina mucho."], ["Leva energia por onde não tem rua nem prédio.", "Carries power where there are no roads or buildings.", "Lleva energía donde no hay calles ni edificios."], ["Caixa d'água: 400 de água. Ligue-a a uma rua ou ao encanamento: a água corre pelas ruas (canos subterrâneos), zonas e encanamento conectados.", "Water tower: 400 water. Connect it to a road or water pipe: water flows through connected roads (underground pipes), zones and pipes.", "Depósito de agua: 400 de agua. Conéctalo a una calle o a una tubería: el agua corre por las calles (tuberías subterráneas), zonas y tuberías conectadas."], ["Encanamento: leva água por onde não tem rua. Ruas já têm cano por baixo.", "Water pipe: carries water where there are no roads. Roads already have pipes underneath.", "Tubería: lleva agua donde no hay calles. Las calles ya tienen tuberías debajo."], ["Bomba d'água: 1200 de água. Precisa ficar encostada no rio.", "Water pump: 1200 water. Must be next to the river.", "Bomba de agua: 1200 de agua. Debe estar junto al río."], ["Usina térmica: 800 de energia. Polui um pouco.", "Thermal plant: 800 power. Pollutes a little.", "Central térmica: 800 de energía. Contamina un poco."], ["Usina solar: 350 de energia limpa, sem poluição.", "Solar plant: 350 clean power, no pollution.", "Planta solar: 350 de energía limpia, sin contaminación."], ["Reduz a criminalidade num raio. Crime deixa a cidade triste.", "Reduces crime nearby. Crime makes the city unhappy.", "Reduce la delincuencia en un radio. El crimen entristece la ciudad."], ["Previne e apaga incêndios num raio.", "Prevents and puts out fires nearby.", "Previene y apaga incendios en un radio."], ["Educação: casas por perto crescem mais.", "Education: nearby homes grow more.", "Educación: las casas cercanas crecen más."], ["Saúde: aumenta a felicidade e o crescimento ao redor.", "Health: boosts happiness and growth nearby.", "Salud: aumenta la felicidad y el crecimiento alrededor."], ["Universidade: libera arranha-céus residenciais na região.", "University: unlocks residential skyscrapers in the area.", "Universidad: desbloquea rascacielos residenciales en la zona."], ["Parque: valoriza as casas vizinhas.", "Park: raises the value of nearby homes.", "Parque: revaloriza las casas vecinas."], ["Praça com chafariz: valoriza o bairro.", "Plaza with fountain: raises the neighborhood value.", "Plaza con fuente: revaloriza el barrio."], ["Shopping: atrai comércio e gera receita.", "Mall: attracts commerce and brings in revenue.", "Centro comercial: atrae comercio y genera ingresos."], ["Estádio: deixa a cidade toda mais feliz.", "Stadium: makes the whole city happier.", "Estadio: hace más feliz a toda la ciudad."], ["Arraste para mover o mapa. Pinça ou roda do mouse = zoom.", "Drag to move the map. Pinch or mouse wheel = zoom.", "Arrastra para mover el mapa. Pellizca o usa la rueda del ratón para hacer zoom."], ["Toque num quadrado para ver detalhes.", "Tap a tile to see details.", "Toca una casilla para ver detalles."], ["Arraste para demolir uma área.", "Drag to demolish an area.", "Arrastra para demoler un área."], ["Povoado", "Hamlet", "Aldea"], ["Vilarejo", "Village", "Pueblo"], ["Vila", "Town", "Villa"], ["Cidade", "City", "Ciudad"], ["Cidade grande", "Big city", "Gran ciudad"], ["Metrópole", "Metropolis", "Metrópolis"], ["Minha cidade", "My city", "Mi ciudad"], ["Imposto residencial", "Residential tax", "Impuesto residencial"], ["Imposto comercial", "Commercial tax", "Impuesto comercial"], ["Imposto industrial", "Industrial tax", "Impuesto industrial"], ["Imposto alto = mais dinheiro, mas a cidade cresce menos e fica menos feliz.", "High taxes = more money, but the city grows less and is less happy.", "Impuestos altos = más dinero, pero la ciudad crece menos y es menos feliz."], ["Por dia:", "Per day:", "Por día:"], ["Saldo", "Balance", "Saldo"], ["Base", "Base", "Base"], ["Atrações", "Attractions", "Atracciones"], ["Trânsito", "Traffic", "Tráfico"], ["Crime", "Crime", "Crimen"], ["Poluição", "Pollution", "Contaminación"], ["Falta de energia", "Power shortage", "Falta de energía"], ["Desemprego", "Unemployment", "Desempleo"], ["Normal", "Normal", "Normal"], ["Segurança", "Safety", "Seguridad"], ["Educação", "Education", "Educación"], ["Primeiro prédio grande (2×2) da cidade!", "First big (2×2) building in the city!", "¡Primer edificio grande (2×2) de la ciudad!"], ["Incêndio!", "Fire!", "¡Incendio!"], ["Os bombeiros estão a caminho.", "Firefighters are on the way.", "Los bomberos están en camino."], ["Construa um quartel de bombeiros!", "Build a fire station!", "¡Construye una estación de bomberos!"], ["Sua cidade agora é:", "Your city is now:", "Tu ciudad ahora es:"], ["Cofre negativo! Aumente impostos ou corte gastos.", "Treasury in the red! Raise taxes or cut spending.", "¡Arcas en negativo! Sube los impuestos o recorta gastos."], ["Dinheiro insuficiente!", "Not enough money!", "¡Dinero insuficiente!"], ["Agora ligue a caixa d'água à rua, direto ou com 🟦 encanamento.", "Now connect the water tower to a road, directly or with 🟦 water pipe.", "Ahora conecta el depósito de agua a una calle, directamente o con 🟦 tubería."], ["Energia ligada! Ela passa por ruas, zonas e fiação conectadas.", "Power on! It flows through connected roads, zones and power lines.", "¡Energía conectada! Pasa por calles, zonas y tendido eléctrico conectados."], ["Bem-vindo! Faça ruas, zonas e um 🔋 Gerador. Novas construções liberam conforme a cidade cresce.", "Welcome! Build roads, zones and a 🔋 Generator. New buildings unlock as the city grows.", "¡Bienvenido! Haz calles, zonas y un 🔋 Generador. Se desbloquean nuevas construcciones a medida que crece la ciudad."], ["Desempregados", "Unemployed", "Desempleados"], ["Vagas sobrando", "Open jobs", "Vacantes libres"], ["Trânsito parado", "Traffic stopped", "Tráfico detenido"], ["Atendidos por ônibus", "Served by bus", "Atendidos por autobús"], ["Prédios grandes", "Big buildings", "Edificios grandes"], ["equilibrado", "balanced", "equilibrado"], ["O que a cidade pede:", "What the city wants:", "Lo que pide la ciudad:"], ["faltam casas", "needs homes", "faltan casas"], ["casas demais", "too many homes", "demasiadas casas"], ["falta comércio", "needs commerce", "falta comercio"], ["comércio demais", "too much commerce", "demasiado comercio"], ["falta indústria", "needs industry", "falta industria"], ["indústria demais", "too much industry", "demasiada industria"], ["Prédios nível 3 vizinhos (2×2 da mesma zona, com energia e água) podem se juntar num prédio grande.", "Neighboring level-3 buildings (2×2 of the same zone, with power and water) can merge into a big building.", "Edificios vecinos de nivel 3 (2×2 de la misma zona, con energía y agua) pueden unirse en un edificio grande."], ["Nova cidade:", "New city:", "Nueva ciudad:"], ["Não consegui abrir essa cidade", "Couldn't open this city", "No se pudo abrir esta ciudad"], ["Apagar esta cidade para sempre?", "Delete this city forever?", "¿Borrar esta ciudad para siempre?"], ["Nome da cidade:", "City name:", "Nombre de la ciudad:"], ["Apagar cidade", "Delete city", "Borrar ciudad"], ["Salvar nome", "Save name", "Guardar nombre"], ["Cancelar", "Cancel", "Cancelar"], ["Nome da nova cidade", "New city name", "Nombre de la nueva ciudad"], ["renomear", "rename", "renombrar"], ["Abrir", "Open", "Abrir"], ["Criar", "Create", "Crear"], ["O jogo salva sozinho a cada poucos dias e ao fechar.", "The game saves automatically every few days and when you close it.", "El juego se guarda solo cada pocos días y al cerrar."], ["feito por", "made by", "hecho por"], ["Nível:", "Level:", "Nivel:"], ["vazio", "empty", "vacío"], ["Rua por perto:", "Road nearby:", "Calle cerca:"], ["Energia:", "Power:", "Energía:"], ["Água:", "Water:", "Agua:"], ["Poluição:", "Pollution:", "Contaminación:"], ["Polícia:", "Police:", "Policía:"], ["Bombeiros:", "Firefighters:", "Bomberos:"], ["Educação:", "Education:", "Educación:"], ["Saúde:", "Health:", "Salud:"], ["precisa de rua", "needs a road", "necesita una calle"], ["precisa de energia para o nível 2", "needs power for level 2", "necesita energía para el nivel 2"], ["precisa de água para o nível 3: ligue a 🚰 caixa d'água às ruas da cidade com 🟦 encanamento, encostando o cano na caixa e na rua", "needs water for level 3: connect the 🚰 water tower to the city's roads with 🟦 water pipe, touching both the tower and the road", "necesita agua para el nivel 3: conecta el 🚰 depósito de agua a las calles con 🟦 tubería, tocando el depósito y la calle"], ["poluição atrapalha", "pollution is holding it back", "la contaminación lo frena"], ["Pegando fogo!", "On fire!", "¡En llamas!"], ["Conquistas", "Achievements", "Logros"], ["Conquista:", "Achievement:", "Logro:"], ["Primeira rua", "First road", "Primera calle"], ["Construa uma rua", "Build a road", "Construye una calle"], ["Primeiros moradores", "First residents", "Primeros vecinos"], ["Tenha 1 habitante", "Have 1 resident", "Ten 1 habitante"], ["Luz acesa", "Lights on", "Luz encendida"], ["Ligue energia na cidade", "Power up the city", "Lleva energía a la ciudad"], ["Água na torneira", "Running water", "Agua corriente"], ["Leve água até uma zona", "Bring water to a zone", "Lleva agua a una zona"], ["Chegue a 100 habitantes", "Reach 100 residents", "Llega a 100 habitantes"], ["Chegue a 500 habitantes", "Reach 500 residents", "Llega a 500 habitantes"], ["Cidade de verdade", "A real city", "Una ciudad de verdad"], ["Chegue a 1.500 habitantes", "Reach 1,500 residents", "Llega a 1.500 habitantes"], ["Chegue a 4.000 habitantes", "Reach 4,000 residents", "Llega a 4.000 habitantes"], ["Chegue a 9.000 habitantes", "Reach 9,000 residents", "Llega a 9.000 habitantes"], ["Arranha-céu", "Skyscraper", "Rascacielos"], ["Forme um prédio grande 2×2", "Form a big 2×2 building", "Forma un edificio grande 2×2"], ["Cidade feliz", "Happy city", "Ciudad feliz"], ["Felicidade 80%+ com 300+ habitantes", "80%+ happiness with 300+ residents", "Felicidad del 80%+ con 300+ habitantes"], ["Pleno emprego", "Full employment", "Pleno empleo"], ["Empregos para todos com 500+ habitantes", "Jobs for everyone with 500+ residents", "Empleo para todos con 500+ habitantes"], ["Cofre cheio", "Full treasury", "Arcas llenas"], ["Junte $50.000", "Save up $50,000", "Junta $50.000"], ["Rede de ônibus", "Bus network", "Red de autobuses"], ["Tenha 5 pontos de ônibus", "Have 5 bus stops", "Ten 5 paradas de autobús"], ["Trânsito livre", "Free-flowing traffic", "Tráfico fluido"], ["Menos de 5% parado com 1.000+ habitantes", "Under 5% stopped with 1,000+ residents", "Menos del 5% detenido con 1.000+ habitantes"], ["Cidade verde", "Green city", "Ciudad verde"], ["Tenha 20 parques ou praças", "Have 20 parks or plazas", "Ten 20 parques o plazas"], ["Energia limpa", "Clean energy", "Energía limpia"], ["Tenha 3 usinas solares", "Have 3 solar plants", "Ten 3 plantas solares"], ["Cidade do saber", "City of knowledge", "Ciudad del saber"], ["Tenha uma universidade", "Have a university", "Ten una universidad"], ["Um ano de história", "One year of history", "Un año de historia"], ["Chegue ao dia 365", "Reach day 365", "Llega al día 365"], ["Sobrevivente", "Survivor", "Superviviente"], ["Passe por um desastre", "Survive a disaster", "Supera un desastre"], ["Cidade resistente", "Resilient city", "Ciudad resistente"], ["Passe por 5 desastres", "Survive 5 disasters", "Supera 5 desastres"], ["Desastres", "Disasters", "Desastres"], ["ligados", "on", "activados"], ["desligados", "off", "desactivados"], ["Acontecem de vez em quando a partir de 300 habitantes. Ou provoque um agora:", "They strike now and then once you reach 300 residents. Or trigger one now:", "Ocurren de vez en cuando a partir de 300 habitantes. O provoca uno ahora:"], ["Terremoto", "Earthquake", "Terremoto"], ["Tornado", "Tornado", "Tornado"], ["Meteoro", "Meteor", "Meteorito"], ["Enchente", "Flood", "Inundación"], ["Construa uma cidade primeiro", "Build a city first", "Construye una ciudad primero"], ["TERREMOTO! Prédios desabaram.", "EARTHQUAKE! Buildings collapsed.", "¡TERREMOTO! Se derrumbaron edificios."], ["TORNADO se aproximando!", "TORNADO approaching!", "¡Se acerca un TORNADO!"], ["Um METEORO está caindo!", "A METEOR is falling!", "¡Está cayendo un METEORITO!"], ["ENCHENTE! O rio transbordou. Construções alagadas não crescem e podem perder andares.", "FLOOD! The river overflowed. Flooded buildings stop growing and may lose floors.", "¡INUNDACIÓN! El río se desbordó. Los edificios inundados no crecen y pueden perder pisos."], ["Vila Nova – Construa sua cidade", "Vila Nova – City Builder", "Vila Nova – Construye tu ciudad"], ["Aluguel do shopping", "Mall rent", "Alquiler del centro comercial"], ["Agora disponível:", "Now available:", "Ya disponible:"], ["Felicidade:", "Happiness:", "Felicidad:"], ["O que a cidade pede", "What the city wants", "Lo que pide la ciudad"]],TR_P=[["Próximo nível: {} com {} hab.", "Next level: {} at {} pop.", "Siguiente nivel: {} con {} hab."], ["Próximo desbloqueio: {} com {} hab.", "Next unlock: {} at {} pop.", "Siguiente desbloqueo: {} con {} hab."], ["{} sem emprego", "{} jobless", "{} sin empleo"], ["{} hab.", "{} pop.", "{} hab."]];
+const TR_D=[["Vila Nova: jogo grátis de construir cidade | Paulo Munari", "Vila Nova: free city-building game | Paulo Munari", "Vila Nova: juego gratis de construir ciudades | Paulo Munari"], ["Como jogar", "How to play", "Cómo jugar"], ["Vila Nova", "Vila Nova", "Vila Nova"], ["Velocidade (Espaço pausa)", "Speed (Space pauses)", "Velocidad (Espacio pausa)"], ["Impostos e orçamento", "Taxes & budget", "Impuestos y presupuesto"], ["Detalhes da cidade", "City details", "Detalles de la ciudad"], ["Dinheiro (saldo/dia)", "Money (net/day)", "Dinero (saldo/día)"], ["População", "Population", "Población"], ["Empregos", "Jobs", "Empleos"], ["O que afeta a felicidade", "What affects happiness", "Qué afecta a la felicidad"], ["Felicidade", "Happiness", "Felicidad"], ["Mostrar mapa de energia", "Show power map", "Mostrar mapa de energía"], ["Energia", "Power", "Energía"], ["Mostrar mapa de água", "Show water map", "Mostrar mapa de agua"], ["Água", "Water", "Agua"], ["Demanda", "Demand", "Demanda"], ["Trocar mapa de informações", "Switch info map", "Cambiar mapa de información"], ["Mapa:", "Map:", "Mapa:"], ["Som", "Sound", "Sonido"], ["Música", "Music", "Música"], ["Desligar música", "Turn music off", "Apagar la música"], ["Ligar música", "Turn music on", "Encender la música"], ["Conquistas e desastres", "Achievements & disasters", "Logros y desastres"], ["Minhas cidades", "My cities", "Mis ciudades"], ["Tela cheia", "Fullscreen", "Pantalla completa"], ["Impostos", "Taxes", "Impuestos"], ["Cidades", "Cities", "Ciudades"], ["Idioma", "Language", "Idioma"], ["sem usina", "no power plant", "sin central"], ["sem água", "no water", "sin agua"], ["Dia", "Day", "Día"], ["dia", "day", "día"], ["Terreno", "Land", "Terreno"], ["Rua", "Road", "Calle"], ["Residencial", "Residential", "Residencial"], ["Comercial", "Commercial", "Comercial"], ["Industrial", "Industrial", "Industrial"], ["Parque", "Park", "Parque"], ["Árvores", "Trees", "Árboles"], ["Praça", "Plaza", "Plaza"], ["Escola", "School", "Escuela"], ["Usina", "Power plant", "Central eléctrica"], ["Fiação", "Power line", "Tendido eléctrico"], ["Caixa d'água", "Water tower", "Depósito de agua"], ["Hospital", "Hospital", "Hospital"], ["Gerador", "Generator", "Generador"], ["Usina solar", "Solar plant", "Planta solar"], ["Polícia", "Police", "Policía"], ["Bombeiros", "Fire station", "Bomberos"], ["Universidade", "University", "Universidad"], ["Shopping", "Mall", "Centro comercial"], ["Estádio", "Stadium", "Estadio"], ["Escombros", "Rubble", "Escombros"], ["Encanamento", "Water pipe", "Tubería"], ["Bomba d'água", "Water pump", "Bomba de agua"], ["Ponto de ônibus", "Bus stop", "Parada de autobús"], ["Zonas", "Zones", "Zonas"], ["Ruas", "Roads", "Calles"], ["Energia/Água", "Power/Water", "Energía/Agua"], ["Serviços", "Services", "Servicios"], ["Lazer", "Leisure", "Ocio"], ["Mover", "Move", "Mover"], ["Inspecionar", "Inspect", "Inspeccionar"], ["Demolir", "Demolish", "Demoler"], ["Moradias. Crescem com empregos, energia, água e bairros agradáveis.", "Homes. They grow with jobs, power, water and pleasant neighborhoods.", "Viviendas. Crecen con empleo, energía, agua y barrios agradables."], ["Lojas e escritórios. Precisam de moradores por perto.", "Shops and offices. They need residents nearby.", "Tiendas y oficinas. Necesitan vecinos cerca."], ["Fábricas: muitos empregos, mas poluem. Deixe longe das casas.", "Factories: lots of jobs, but they pollute. Keep them away from homes.", "Fábricas: mucho empleo, pero contaminan. Mantenlas lejos de las casas."], ["Arraste para fazer ruas, com calçadas. Zonas precisam de rua a até 2 quadrados.", "Drag to build roads with sidewalks. Zones need a road within 2 tiles.", "Arrastra para hacer calles con aceras. Las zonas necesitan una calle a 2 casillas como máximo."], ["Ponto de ônibus (encostado na rua): ônibus passam e param nele. Menos carros e menos trânsito num raio de 6.", "Bus stop (next to a road): buses pass by and stop here. Fewer cars and less traffic within 6 tiles.", "Parada de autobús (junto a una calle): los autobuses pasan y paran aquí. Menos coches y menos tráfico en un radio de 6."], ["Gerador a diesel: 150 de energia. Barato, mas polui bastante.", "Diesel generator: 150 power. Cheap, but pollutes a lot.", "Generador diésel: 150 de energía. Barato, pero contamina mucho."], ["Leva energia por onde não tem rua nem prédio.", "Carries power where there are no roads or buildings.", "Lleva energía donde no hay calles ni edificios."], ["Caixa d'água: 400 de água. Ligue-a a uma rua ou ao encanamento: a água corre pelas ruas (canos subterrâneos), zonas e encanamento conectados.", "Water tower: 400 water. Connect it to a road or water pipe: water flows through connected roads (underground pipes), zones and pipes.", "Depósito de agua: 400 de agua. Conéctalo a una calle o a una tubería: el agua corre por las calles (tuberías subterráneas), zonas y tuberías conectadas."], ["Encanamento: leva água por onde não tem rua. Ruas já têm cano por baixo.", "Water pipe: carries water where there are no roads. Roads already have pipes underneath.", "Tubería: lleva agua donde no hay calles. Las calles ya tienen tuberías debajo."], ["Usina térmica: 800 de energia. Polui um pouco.", "Thermal plant: 800 power. Pollutes a little.", "Central térmica: 800 de energía. Contamina un poco."], ["Usina solar: 350 de energia limpa, sem poluição.", "Solar plant: 350 clean power, no pollution.", "Planta solar: 350 de energía limpia, sin contaminación."], ["Reduz a criminalidade num raio. Crime deixa a cidade triste.", "Reduces crime nearby. Crime makes the city unhappy.", "Reduce la delincuencia en un radio. El crimen entristece la ciudad."], ["Previne e apaga incêndios num raio.", "Prevents and puts out fires nearby.", "Previene y apaga incendios en un radio."], ["Educação: casas por perto crescem mais.", "Education: nearby homes grow more.", "Educación: las casas cercanas crecen más."], ["Saúde: aumenta a felicidade e o crescimento ao redor.", "Health: boosts happiness and growth nearby.", "Salud: aumenta la felicidad y el crecimiento alrededor."], ["Universidade: libera arranha-céus residenciais na região.", "University: unlocks residential skyscrapers in the area.", "Universidad: desbloquea rascacielos residenciales en la zona."], ["Parque: valoriza as casas vizinhas.", "Park: raises the value of nearby homes.", "Parque: revaloriza las casas vecinas."], ["Praça com chafariz: valoriza o bairro.", "Plaza with fountain: raises the neighborhood value.", "Plaza con fuente: revaloriza el barrio."], ["Shopping: atrai comércio e gera receita.", "Mall: attracts commerce and brings in revenue.", "Centro comercial: atrae comercio y genera ingresos."], ["Estádio: deixa a cidade toda mais feliz.", "Stadium: makes the whole city happier.", "Estadio: hace más feliz a toda la ciudad."], ["Arraste para mover o mapa. Pinça ou roda do mouse = zoom.", "Drag to move the map. Pinch or mouse wheel = zoom.", "Arrastra para mover el mapa. Pellizca o usa la rueda del ratón para hacer zoom."], ["Toque num quadrado para ver detalhes.", "Tap a tile to see details.", "Toca una casilla para ver detalles."], ["Arraste para demolir uma área.", "Drag to demolish an area.", "Arrastra para demoler un área."], ["Povoado", "Hamlet", "Aldea"], ["Vilarejo", "Village", "Pueblo"], ["Vila", "Town", "Villa"], ["Cidade", "City", "Ciudad"], ["Cidade grande", "Big city", "Gran ciudad"], ["Metrópole", "Metropolis", "Metrópolis"], ["Minha cidade", "My city", "Mi ciudad"], ["Imposto residencial", "Residential tax", "Impuesto residencial"], ["Imposto comercial", "Commercial tax", "Impuesto comercial"], ["Imposto industrial", "Industrial tax", "Impuesto industrial"], ["Imposto alto = mais dinheiro, mas a cidade cresce menos e fica menos feliz.", "High taxes = more money, but the city grows less and is less happy.", "Impuestos altos = más dinero, pero la ciudad crece menos y es menos feliz."], ["Por dia:", "Per day:", "Por día:"], ["Saldo", "Balance", "Saldo"], ["Base", "Base", "Base"], ["Atrações", "Attractions", "Atracciones"], ["Trânsito", "Traffic", "Tráfico"], ["Crime", "Crime", "Crimen"], ["Poluição", "Pollution", "Contaminación"], ["Falta de energia", "Power shortage", "Falta de energía"], ["Desemprego", "Unemployment", "Desempleo"], ["Normal", "Normal", "Normal"], ["Segurança", "Safety", "Seguridad"], ["Educação", "Education", "Educación"], ["Primeiro prédio grande (2×2) da cidade!", "First big (2×2) building in the city!", "¡Primer edificio grande (2×2) de la ciudad!"], ["Incêndio!", "Fire!", "¡Incendio!"], ["Os bombeiros estão a caminho.", "Firefighters are on the way.", "Los bomberos están en camino."], ["Construa um quartel de bombeiros!", "Build a fire station!", "¡Construye una estación de bomberos!"], ["Sua cidade agora é:", "Your city is now:", "Tu ciudad ahora es:"], ["Cofre negativo! Aumente impostos ou corte gastos.", "Treasury in the red! Raise taxes or cut spending.", "¡Arcas en negativo! Sube los impuestos o recorta gastos."], ["Dinheiro insuficiente!", "Not enough money!", "¡Dinero insuficiente!"], ["Agora ligue a caixa d'água à rua, direto ou com 🟦 encanamento.", "Now connect the water tower to a road, directly or with 🟦 water pipe.", "Ahora conecta el depósito de agua a una calle, directamente o con 🟦 tubería."], ["Energia ligada! Ela passa por ruas, zonas e fiação conectadas.", "Power on! It flows through connected roads, zones and power lines.", "¡Energía conectada! Pasa por calles, zonas y tendido eléctrico conectados."], ["Bem-vindo! Faça ruas, zonas e um 🔋 Gerador. Novas construções liberam conforme a cidade cresce.", "Welcome! Build roads, zones and a 🔋 Generator. New buildings unlock as the city grows.", "¡Bienvenido! Haz calles, zonas y un 🔋 Generador. Se desbloquean nuevas construcciones a medida que crece la ciudad."], ["Desempregados", "Unemployed", "Desempleados"], ["Vagas sobrando", "Open jobs", "Vacantes libres"], ["Trânsito parado", "Traffic stopped", "Tráfico detenido"], ["Atendidos por ônibus", "Served by bus", "Atendidos por autobús"], ["Prédios grandes", "Big buildings", "Edificios grandes"], ["equilibrado", "balanced", "equilibrado"], ["O que a cidade pede:", "What the city wants:", "Lo que pide la ciudad:"], ["faltam casas", "needs homes", "faltan casas"], ["casas demais", "too many homes", "demasiadas casas"], ["falta comércio", "needs commerce", "falta comercio"], ["comércio demais", "too much commerce", "demasiado comercio"], ["falta indústria", "needs industry", "falta industria"], ["indústria demais", "too much industry", "demasiada industria"], ["Prédios nível 3 vizinhos (2×2 da mesma zona, com energia e água) podem se juntar num prédio grande.", "Neighboring level-3 buildings (2×2 of the same zone, with power and water) can merge into a big building.", "Edificios vecinos de nivel 3 (2×2 de la misma zona, con energía y agua) pueden unirse en un edificio grande."], ["Nova cidade:", "New city:", "Nueva ciudad:"], ["Não consegui abrir essa cidade", "Couldn't open this city", "No se pudo abrir esta ciudad"], ["Apagar esta cidade para sempre?", "Delete this city forever?", "¿Borrar esta ciudad para siempre?"], ["Nome da cidade:", "City name:", "Nombre de la ciudad:"], ["Apagar cidade", "Delete city", "Borrar ciudad"], ["Salvar nome", "Save name", "Guardar nombre"], ["Cancelar", "Cancel", "Cancelar"], ["Nome da nova cidade", "New city name", "Nombre de la nueva ciudad"], ["renomear", "rename", "renombrar"], ["Abrir", "Open", "Abrir"], ["Criar", "Create", "Crear"], ["O jogo salva sozinho a cada poucos dias e ao fechar.", "The game saves automatically every few days and when you close it.", "El juego se guarda solo cada pocos días y al cerrar."], ["feito por", "made by", "hecho por"], ["Nível:", "Level:", "Nivel:"], ["vazio", "empty", "vacío"], ["Rua por perto:", "Road nearby:", "Calle cerca:"], ["Energia:", "Power:", "Energía:"], ["Água:", "Water:", "Agua:"], ["Poluição:", "Pollution:", "Contaminación:"], ["Polícia:", "Police:", "Policía:"], ["Bombeiros:", "Firefighters:", "Bomberos:"], ["Educação:", "Education:", "Educación:"], ["Saúde:", "Health:", "Salud:"], ["precisa de rua", "needs a road", "necesita una calle"], ["precisa de energia para o nível 2", "needs power for level 2", "necesita energía para el nivel 2"], ["precisa de água para o nível 3: ligue a 🚰 caixa d'água às ruas da cidade com 🟦 encanamento, encostando o cano na caixa e na rua", "needs water for level 3: connect the 🚰 water tower to the city's roads with 🟦 water pipe, touching both the tower and the road", "necesita agua para el nivel 3: conecta el 🚰 depósito de agua a las calles con 🟦 tubería, tocando el depósito y la calle"], ["poluição atrapalha", "pollution is holding it back", "la contaminación lo frena"], ["Pegando fogo!", "On fire!", "¡En llamas!"], ["Conquistas", "Achievements", "Logros"], ["Conquista:", "Achievement:", "Logro:"], ["Primeira rua", "First road", "Primera calle"], ["Construa uma rua", "Build a road", "Construye una calle"], ["Primeiros moradores", "First residents", "Primeros vecinos"], ["Tenha 1 habitante", "Have 1 resident", "Ten 1 habitante"], ["Luz acesa", "Lights on", "Luz encendida"], ["Ligue energia na cidade", "Power up the city", "Lleva energía a la ciudad"], ["Água na torneira", "Running water", "Agua corriente"], ["Leve água até uma zona", "Bring water to a zone", "Lleva agua a una zona"], ["Chegue a 100 habitantes", "Reach 100 residents", "Llega a 100 habitantes"], ["Chegue a 500 habitantes", "Reach 500 residents", "Llega a 500 habitantes"], ["Cidade de verdade", "A real city", "Una ciudad de verdad"], ["Chegue a 1.500 habitantes", "Reach 1,500 residents", "Llega a 1.500 habitantes"], ["Chegue a 4.000 habitantes", "Reach 4,000 residents", "Llega a 4.000 habitantes"], ["Chegue a 9.000 habitantes", "Reach 9,000 residents", "Llega a 9.000 habitantes"], ["Arranha-céu", "Skyscraper", "Rascacielos"], ["Forme um prédio grande 2×2", "Form a big 2×2 building", "Forma un edificio grande 2×2"], ["Cidade feliz", "Happy city", "Ciudad feliz"], ["Felicidade 80%+ com 300+ habitantes", "80%+ happiness with 300+ residents", "Felicidad del 80%+ con 300+ habitantes"], ["Pleno emprego", "Full employment", "Pleno empleo"], ["Empregos para todos com 500+ habitantes", "Jobs for everyone with 500+ residents", "Empleo para todos con 500+ habitantes"], ["Cofre cheio", "Full treasury", "Arcas llenas"], ["Junte $50.000", "Save up $50,000", "Junta $50.000"], ["Rede de ônibus", "Bus network", "Red de autobuses"], ["Tenha 5 pontos de ônibus", "Have 5 bus stops", "Ten 5 paradas de autobús"], ["Trânsito livre", "Free-flowing traffic", "Tráfico fluido"], ["Menos de 5% parado com 1.000+ habitantes", "Under 5% stopped with 1,000+ residents", "Menos del 5% detenido con 1.000+ habitantes"], ["Cidade verde", "Green city", "Ciudad verde"], ["Tenha 20 parques ou praças", "Have 20 parks or plazas", "Ten 20 parques o plazas"], ["Energia limpa", "Clean energy", "Energía limpia"], ["Tenha 3 usinas solares", "Have 3 solar plants", "Ten 3 plantas solares"], ["Cidade do saber", "City of knowledge", "Ciudad del saber"], ["Tenha uma universidade", "Have a university", "Ten una universidad"], ["Um ano de história", "One year of history", "Un año de historia"], ["Chegue ao dia 365", "Reach day 365", "Llega al día 365"], ["Sobrevivente", "Survivor", "Superviviente"], ["Passe por um desastre", "Survive a disaster", "Supera un desastre"], ["Cidade resistente", "Resilient city", "Ciudad resistente"], ["Passe por 5 desastres", "Survive 5 disasters", "Supera 5 desastres"], ["Desastres", "Disasters", "Desastres"], ["ligados", "on", "activados"], ["desligados", "off", "desactivados"], ["Acontecem de vez em quando a partir de 300 habitantes. Ou provoque um agora:", "They strike now and then once you reach 300 residents. Or trigger one now:", "Ocurren de vez en cuando a partir de 300 habitantes. O provoca uno ahora:"], ["Terremoto", "Earthquake", "Terremoto"], ["Tornado", "Tornado", "Tornado"], ["Meteoro", "Meteor", "Meteorito"], ["Enchente", "Flood", "Inundación"], ["Construa uma cidade primeiro", "Build a city first", "Construye una ciudad primero"], ["TERREMOTO! Prédios desabaram.", "EARTHQUAKE! Buildings collapsed.", "¡TERREMOTO! Se derrumbaron edificios."], ["TORNADO se aproximando!", "TORNADO approaching!", "¡Se acerca un TORNADO!"], ["Um METEORO está caindo!", "A METEOR is falling!", "¡Está cayendo un METEORITO!"], ["ENCHENTE! A água transbordou. Construções alagadas não crescem e podem perder andares.", "FLOOD! The river overflowed. Flooded buildings stop growing and may lose floors.", "¡INUNDACIÓN! El río se desbordó. Los edificios inundados no crecen y pueden perder pisos."], ["Vila Nova – Construa sua cidade", "Vila Nova – City Builder", "Vila Nova – Construye tu ciudad"], ["Aluguel do shopping", "Mall rent", "Alquiler del centro comercial"], ["Agora disponível:", "Now available:", "Ya disponible:"], ["Felicidade:", "Happiness:", "Felicidad:"], ["O que a cidade pede", "What the city wants", "Lo que pide la ciudad"], ["Avenida", "Avenue", "Avenida"], ["Avenidas", "Avenues", "Avenidas"], ["Ponte", "Bridge", "Puente"], ["Pontes", "Bridges", "Puentes"], ["Ponte de avenida", "Avenue bridge", "Puente de avenida"], ["Arraste de uma margem à outra. A ponte leva carros, energia e água; em terra, vira rua comum.", "Drag from one shore to the other. Bridges carry cars, power and water; on land you get a normal road.", "Arrastra de una orilla a la otra. El puente lleva coches, energía y agua; en tierra se vuelve una calle común."], ["Duas faixas por sentido: aguenta muito mais trânsito. Arraste sobre ruas para alargar ou sobre a água ($160).", "Two lanes each way: handles much more traffic. Drag over roads to widen them, or over water ($160).", "Dos carriles por sentido: aguanta mucho más tráfico. Arrastra sobre calles para ensancharlas o sobre el agua ($160)."], ["Bomba d'água: 1200 de água. Precisa ficar encostada na água.", "Water pump: 1200 water. Must be next to water.", "Bomba de agua: 1200 de agua. Debe estar junto al agua."], ["Vale do Rio", "River Valley", "Valle del Río"], ["Um rio de ponta a ponta. Bom para começar.", "A river from end to end. A good place to start.", "Un río de punta a punta. Bueno para empezar."], ["Lagos", "Lakes", "Lagos"], ["Lagoas e mata fechada. Água perto, ruas com curvas.", "Ponds and thick woods. Water nearby, winding roads.", "Lagunas y bosque denso. Agua cerca, calles con curvas."], ["Litoral", "Coast", "Litoral"], ["Praia e mar de um lado, muita terra do outro.", "Beach and sea on one side, lots of land on the other.", "Playa y mar de un lado, mucha tierra del otro."], ["Ilhas", "Islands", "Islas"], ["Pouco espaço: cresça de ilha em ilha com pontes.", "Not much land: grow from island to island with bridges.", "Poco espacio: crece de isla en isla con puentes."], ["Deserto", "Desert", "Desierto"], ["Água só no oásis. A usina solar rende mais.", "Water only at the oases. Solar plants produce more.", "Agua solo en los oasis. La planta solar rinde más."], ["Novo mapa disponível:", "New map available:", "Nuevo mapa disponible:"], ["Mapa da nova cidade", "Map for the new city", "Mapa de la nueva ciudad"], ["Sortear outro terreno", "Try another terrain", "Probar otro terreno"], ["Primeira ponte", "First bridge", "Primer puente"], ["Construa uma ponte", "Build a bridge", "Construye un puente"], ["Via expressa", "Expressway", "Vía expresa"], ["Tenha 30 quadrados de avenida", "Have 30 avenue tiles", "Ten 30 casillas de avenida"]],TR_P=[["{} hab. em uma cidade", "{} pop. in any city", "{} hab. en cualquier ciudad"], ["Próximo nível: {} com {} hab.", "Next level: {} at {} pop.", "Siguiente nivel: {} con {} hab."], ["Próximo desbloqueio: {} com {} hab.", "Next unlock: {} at {} pop.", "Siguiente desbloqueo: {} con {} hab."], ["{} sem emprego", "{} jobless", "{} sin empleo"], ["{} hab.", "{} pop.", "{} hab."]];
 let trRe=null,trMap=null,trPat=[];
 if(LANG!='pt'){const k=LANG=='en'?1:2;trMap=new Map(TR_D.map(d=>[d[0],d[k]]));const esc=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
   trRe=new RegExp('(?<![\\p{L}\\p{N}])(?:'+[...trMap.keys()].sort((a,b)=>b.length-a.length).map(esc).join('|')+')(?![\\p{L}])','gu');
@@ -155,8 +156,9 @@ if(trRe){document.documentElement.lang=LANG;document.title=tr(document.title);tr
 function setLang(l){try{save();localStorage.setItem('vn_lang',l)}catch(e){}const u=new URL(location.href);u.searchParams.delete('lang');if(l!='pt'||LANG!='pt')u.searchParams.set('lang',l);location.href=u.toString()}
 // ================= dados =================
 const N=48, HW=32, HH=16;
-const G=0,ROAD=1,RES=2,COM=3,IND=4,PARK=5,WATER=6,TREE=7,PLAZA=8,SCHOOL=9,POWER=10,LINE=11,TOWER=12,HOSP=13,GEN=14,SOLAR=15,POLICE=16,FIRE=17,UNI=18,MALL=19,STAD=20,RUBBLE=21,PIPE=22,PUMP=23,BUS=24;
-const NAMES={[G]:'Terreno',[ROAD]:'Rua',[RES]:'Residencial',[COM]:'Comercial',[IND]:'Industrial',[PARK]:'Parque',[WATER]:'Rio',[TREE]:'Árvores',[PLAZA]:'Praça',[SCHOOL]:'Escola',[POWER]:'Usina',[LINE]:'Fiação',[TOWER]:'Caixa d\'água',[HOSP]:'Hospital',[GEN]:'Gerador',[SOLAR]:'Usina solar',[POLICE]:'Polícia',[FIRE]:'Bombeiros',[UNI]:'Universidade',[MALL]:'Shopping',[STAD]:'Estádio',[RUBBLE]:'Escombros',[PIPE]:'Encanamento',[PUMP]:'Bomba d\'água',[BUS]:'Ponto de ônibus'};
+const G=0,ROAD=1,RES=2,COM=3,IND=4,PARK=5,WATER=6,TREE=7,PLAZA=8,SCHOOL=9,POWER=10,LINE=11,TOWER=12,HOSP=13,GEN=14,SOLAR=15,POLICE=16,FIRE=17,UNI=18,MALL=19,STAD=20,RUBBLE=21,PIPE=22,PUMP=23,BUS=24,AVE=25,BRIDGE=26,ABR=27;
+const isRoad=t=>t==ROAD||t==AVE||t==BRIDGE||t==ABR,isAve=t=>t==AVE||t==ABR,isBridge=t=>t==BRIDGE||t==ABR,isWet=t=>t==WATER||isBridge(t);
+const NAMES={[G]:'Terreno',[ROAD]:'Rua',[RES]:'Residencial',[COM]:'Comercial',[IND]:'Industrial',[PARK]:'Parque',[WATER]:'Água',[TREE]:'Árvores',[PLAZA]:'Praça',[SCHOOL]:'Escola',[POWER]:'Usina',[LINE]:'Fiação',[TOWER]:'Caixa d\'água',[HOSP]:'Hospital',[GEN]:'Gerador',[SOLAR]:'Usina solar',[POLICE]:'Polícia',[FIRE]:'Bombeiros',[UNI]:'Universidade',[MALL]:'Shopping',[STAD]:'Estádio',[RUBBLE]:'Escombros',[PIPE]:'Encanamento',[PUMP]:'Bomba d\'água',[BUS]:'Ponto de ônibus',[AVE]:'Avenida',[BRIDGE]:'Ponte',[ABR]:'Ponte de avenida'};
 const T=(id,icon,cost,mode,unlock,desc)=>({id,icon,name:NAMES[id]||id,cost,mode,unlock:unlock||0,desc});
 const CATS=[
  {id:'zon',icon:'🏘️',name:'Zonas',tools:[
@@ -164,13 +166,15 @@ const CATS=[
    T(COM,'🏪',20,'rect',0,'Lojas e escritórios. Precisam de moradores por perto.'),
    T(IND,'🏭',25,'rect',0,'Fábricas: muitos empregos, mas poluem. Deixe longe das casas.')]},
  {id:'tra',icon:'🛣️',name:'Ruas',tools:[T(ROAD,'🛣️',10,'line',0,'Arraste para fazer ruas, com calçadas. Zonas precisam de rua a até 2 quadrados.'),
+   T(BRIDGE,'🌉',60,'line',120,'Arraste de uma margem à outra. A ponte leva carros, energia e água; em terra, vira rua comum.'),
+   T(AVE,'🚦',40,'line',450,'Duas faixas por sentido: aguenta muito mais trânsito. Arraste sobre ruas para alargar ou sobre a água ($160).'),
    T(BUS,'🚏',150,'one',200,'Ponto de ônibus (encostado na rua): ônibus passam e param nele. Menos carros e menos trânsito num raio de 6.')]},
  {id:'uti',icon:'⚡',name:'Energia/Água',tools:[
    T(GEN,'🔋',300,'one',0,'Gerador a diesel: 150 de energia. Barato, mas polui bastante.'),
    T(LINE,'🔌',4,'line',0,'Leva energia por onde não tem rua nem prédio.'),
    T(TOWER,'🚰',400,'one',60,'Caixa d\'água: 400 de água. Ligue-a a uma rua ou ao encanamento: a água corre pelas ruas (canos subterrâneos), zonas e encanamento conectados.'),
    T(PIPE,'🟦',3,'line',60,'Encanamento: leva água por onde não tem rua. Ruas já têm cano por baixo.'),
-   T(PUMP,'💧',1200,'one',400,'Bomba d\'água: 1200 de água. Precisa ficar encostada no rio.'),
+   T(PUMP,'💧',1200,'one',400,'Bomba d\'água: 1200 de água. Precisa ficar encostada na água.'),
    T(POWER,'🏭',1500,'one',250,'Usina térmica: 800 de energia. Polui um pouco.'),
    T(SOLAR,'☀️',2200,'one',900,'Usina solar: 350 de energia limpa, sem poluição.')]},
  {id:'ser',icon:'🚓',name:'Serviços',tools:[
@@ -198,18 +202,49 @@ function rnd(s){s=Math.sin(s*127.1+311.7)*43758.5453;return s-Math.floor(s)}
 const idx=(x,y)=>y*N+x, inb=(x,y)=>x>=0&&y>=0&&x<N&&y<N;
 const get=(x,y)=>inb(x,y)?S.map[idx(x,y)]:-1;
 function set(x,y,t){const i=idx(x,y);if(S.part&&S.part[i]>=0)breakBig(S.part[i]);S.map[i]=t;S.lv[i]=0;delete S.fire[i]}
-function newGame(){
-  S={money:5000,day:1,clock:20,map:new Array(N*N).fill(G),lv:new Array(N*N).fill(0),unlocked:{},seen:{},fire:{},tax:{r:9,c:9,i:9},part:new Array(N*N).fill(-1),seed:Math.random()*1000,best:0};
-  let x=Math.floor(N*0.72);
-  for(let y=0;y<N;y++){x+=Math.round(rnd(y+S.seed)*2-1);x=Math.max(N*0.6|0,Math.min(N-4,x));for(let k=0;k<3;k++)set(x+k,y,WATER)}
-  for(let i=0;i<N*N;i++){const cl=rnd(Math.floor((i%N)/6)*31+Math.floor(i/N/6)*7+S.seed);if(S.map[i]==G&&rnd(i*3.7+S.seed)<(cl>.6?.38:.04))S.map[i]=TREE}
-}
+const MAPS=[
+ {id:'vale',icon:'🏞️',name:'Vale do Rio',unlock:0,desc:'Um rio de ponta a ponta. Bom para começar.'},
+ {id:'lagos',icon:'🦆',name:'Lagos',unlock:350,desc:'Lagoas e mata fechada. Água perto, ruas com curvas.'},
+ {id:'litoral',icon:'🏖️',name:'Litoral',unlock:1000,desc:'Praia e mar de um lado, muita terra do outro.'},
+ {id:'ilhas',icon:'🏝️',name:'Ilhas',unlock:2000,desc:'Pouco espaço: cresça de ilha em ilha com pontes.'},
+ {id:'deserto',icon:'🌵',name:'Deserto',unlock:3500,desc:'Água só no oásis. A usina solar rende mais.'}];
+// ruído suave (0 a 1) para margens e bosques
+function vnoise(x,y,s){const xi=Math.floor(x),yi=Math.floor(y),h=(a,b)=>rnd(a*12.7+b*78.3+s),k=t=>t*t*(3-2*t),u=k(x-xi),v=k(y-yi);
+  return (h(xi,yi)*(1-u)+h(xi+1,yi)*u)*(1-v)+(h(xi,yi+1)*(1-u)+h(xi+1,yi+1)*u)*v}
+function drawMap(kind,seed){const m=new Array(N*N).fill(G),sand=new Array(N*N).fill(0),C=N/2;
+  if(kind=='vale'){let x=Math.floor(N*0.72);
+    for(let y=0;y<N;y++){x+=Math.round(rnd(y+seed)*2-1);x=Math.max(N*0.6|0,Math.min(N-4,x));for(let k=0;k<3;k++)m[idx(x+k,y)]=WATER}}
+  const blobs=[],a0=rnd(seed+1)*6.28;
+  if(kind=='lagos'){for(let k=0;k<9;k++){const a=a0+k*2.4,d=11+rnd(seed+k*3+2)*12;blobs.push([C+Math.cos(a)*d,C+Math.sin(a)*d,2.2+rnd(seed+k*5+3)*2.6])}}
+  if(kind=='deserto'){for(let k=0;k<2;k++){const a=a0+k*2.6,d=12+rnd(seed+k*3+2)*5;blobs.push([C+Math.cos(a)*d,C+Math.sin(a)*d,2.6+rnd(seed+k*5+3)*1.2])}}
+  if(kind=='ilhas'){blobs.push([C,C,10.5]);for(let k=0;k<4;k++){const a=Math.PI/4+k*Math.PI/2+(rnd(seed+k+2)-.5)*.5,d=20+rnd(seed+k*3+4)*2;blobs.push([C+Math.cos(a)*d,C+Math.sin(a)*d,7+rnd(seed+k*5+3)*1.8])}}
+  const side=rnd(seed+4)*4|0;
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=idx(x,y),w=vnoise(x/5,y/5,seed)-.5,
+      inside=blobs.some(([bx,by,r])=>Math.hypot(x+.5-bx,y+.5-by)<r+w*(r>5?4:2.4));
+    if((kind=='lagos'||kind=='deserto')&&inside)m[i]=WATER;
+    if(kind=='ilhas'&&(!inside||x<1||y<1||x>N-2||y>N-2))m[i]=WATER;
+    if(kind=='litoral'){const d=[x,y,N-1-x,N-1-y][side],q=side%2?x:y;if(d<8+vnoise(q/8,3,seed)*7+w*2)m[i]=WATER}}
+  const wd=(x,y,r)=>{for(let j=-r;j<=r;j++)for(let k=-r;k<=r;k++)if(inb(x+k,y+j)&&m[idx(x+k,y+j)]==WATER)return true;return false};
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=idx(x,y);if(m[i]==WATER)continue;
+    if(kind=='litoral'&&wd(x,y,2)||kind=='ilhas'&&wd(x,y,1)||kind=='deserto'&&!wd(x,y,2))sand[i]=1}
+  const [lo,hi]={vale:[.04,.38],lagos:[.1,.5],litoral:[.04,.36],ilhas:[.05,.32],deserto:[.02,.07]}[kind];
+  for(let i=0;i<N*N;i++){const cl=rnd(Math.floor((i%N)/6)*31+Math.floor(i/N/6)*7+seed);let p=cl>.6?hi:lo;
+    if(kind=='deserto'&&!sand[i])p=.45;else if(kind!='deserto'&&sand[i])p=.08;
+    if(m[i]==G&&rnd(i*3.7+seed)<p)m[i]=TREE}
+  return {map:m,sand:sand.join('')}}
+// terra contínua a partir do centro, onde a câmera começa
+function startArea(m){const s=idx(N/2,N/2);if(m[s]==WATER)return 0;const q=[s],v=new Uint8Array(N*N);v[s]=1;
+  for(let h=0;h<q.length;h++){const x=q[h]%N,y=q[h]/N|0;for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){if(!inb(x+dx,y+dy))continue;const j=idx(x+dx,y+dy);if(!v[j]&&m[j]!=WATER){v[j]=1;q.push(j)}}}return q.length}
+function makeMap(kind,seed){const min=kind=='ilhas'?240:1000;let r;
+  for(let k=0;k<40;k++){r=drawMap(kind,seed+k*17.3);r.seed=seed+k*17.3;if(startArea(r.map)>=min)break}return r}
+function newGame(kind='vale',seed=Math.random()*1000){const g=makeMap(kind,seed);
+  S={money:5000,day:1,clock:20,map:g.map,sand:g.sand,kind,lv:new Array(N*N).fill(0),unlocked:{},seen:{},fire:{},tax:{r:9,c:9,i:9},part:new Array(N*N).fill(-1),seed:g.seed,best:0}}
 const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
 const slots=()=>{try{return JSON.parse(LS.get('vn_slots'))||[]}catch(e){return[]}};
 const writeSlots=a=>LS.set('vn_slots',JSON.stringify(a));
 const jaJogava=['vn_cur','vn_slots',SAVE].some(LS.get); // antes de o jogo gravar qualquer coisa
 let cur=LS.get('vn_cur');
-function fixS(){if(!S.part)S.part=new Array(N*N).fill(-1);if(!S.fire)S.fire={};if(!S.tax)S.tax={r:9,c:9,i:9};if(!S.name)S.name='Minha cidade';if(!S.ach)S.ach={};if(!S.flood)S.flood={};if(S.dis==null)S.dis=true}
+function fixS(){if(!S.part)S.part=new Array(N*N).fill(-1);if(!S.fire)S.fire={};if(!S.tax)S.tax={r:9,c:9,i:9};if(!S.name)S.name='Minha cidade';if(!S.ach)S.ach={};if(!S.flood)S.flood={};if(S.dis==null)S.dis=true;if(!S.kind)S.kind='vale'}
 function save(){if(!cur)return;LS.set('vn_city_'+cur,JSON.stringify(S));const a=slots();let m=a.find(z=>z.id==cur);if(!m){m={id:cur};a.push(m)}
   Object.assign(m,{name:S.name,pop:(()=>{try{return stats.pop}catch(e){return 0}})(),day:S.day,t:Date.now()});writeSlots(a);LS.set('vn_cur',cur)}
 try{if(cur)S=JSON.parse(LS.get('vn_city_'+cur))}catch(e){S=null}
@@ -217,6 +252,13 @@ if(!S){try{S=JSON.parse(LS.get(SAVE))}catch(e){}if(S&&S.map){S.name='Minha cidad
 if(!S||!S.map||S.map.length!=N*N){newGame();S.name='Vila Nova'}
 if(!cur)cur=Date.now().toString(36);
 fixS();
+// recorde de população entre todas as cidades: é ele que libera os mapas
+let record=+LS.get('vn_best')||0;
+if(!record)for(const m of slots()){try{record=Math.max(record,m.pop||0,JSON.parse(LS.get('vn_city_'+m.id))?.best||0)}catch(e){}}
+const mapOpen=m=>record>=m.unlock;
+function setRecord(say){const p=record;if((S.best||0)<=p)return;record=S.best;LS.set('vn_best',record);
+  if(say)for(const m of MAPS)if(p<m.unlock&&record>=m.unlock){toast('🗺️ Novo mapa disponível: '+m.icon+' '+m.name+'!');sfx('unlock')}}
+setRecord();
 
 // ================= simulação =================
 const A=()=>new Float32Array(N*N);
@@ -226,6 +268,9 @@ const ZONE=t=>t==RES||t==COM||t==IND;
 const BUILDING=t=>ZONE(t)||t==SCHOOL||t==HOSP||t==POLICE||t==FIRE||t==UNI||t==MALL||t==STAD;
 const conducts=t=>t!=G&&t!=WATER&&t!=TREE&&t!=RUBBLE&&t!=PIPE&&t!=-1;
 const wconducts=t=>(conducts(t)&&t!=LINE)||t==PIPE;
+function nearF(x,y,r,ok){for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++)if(ok(get(x+i,y+j)))return true;return false}
+const load=i=>occ[i]/(isAve(S.map[i])?2.5:1); // avenida aguenta 2,5 vezes mais carros
+const power=t=>t==SOLAR&&S.kind=='deserto'?500:CAP[t];
 function near(x,y,r,t){for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++)if(get(x+i,y+j)==t)return true;return false}
 function count(x,y,r,t){let n=0;for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++)if(get(x+i,y+j)==t)n++;return n}
 function need(i){const t=S.map[i];if(ZONE(t))return [1,2,4,8,16,12][S.lv[i]];return {[PUMP]:5,[SCHOOL]:6,[HOSP]:8,[TOWER]:5,[POLICE]:4,[FIRE]:4,[UNI]:15,[MALL]:15,[STAD]:25,[PLAZA]:1}[t]||0}
@@ -234,13 +279,13 @@ function addPol(x,y,r,v){for(let j=-r;j<=r;j++)for(let k=-r;k<=r;k++){if(!inb(x+
 function computeNetworks(){
   powered.fill(0);watered.fill(0);busc.fill(0);pol.fill(0);cop.fill(0);fir.fill(0);edu.fill(0);hea.fill(0);
   let cap=0,use=0;const q=[];
-  for(let i=0;i<N*N;i++){const c=CAP[S.map[i]];if(c){cap+=c;powered[i]=1;q.push(i)}}
+  for(let i=0;i<N*N;i++){const c=power(S.map[i]);if(c){cap+=c;powered[i]=1;q.push(i)}}
   let h=0;while(h<q.length){const i=q[h++],x=i%N,y=i/N|0;
     for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy;if(!inb(nx,ny))continue;const j=idx(nx,ny);
       if(powered[j]||!conducts(S.map[j]))continue;const n=need(j);if(use+n>cap)continue;use+=n;powered[j]=1;q.push(j)}}
   stats.pcap=cap;stats.puse=use;
   let wc=0,wu=0;const wq=[];
-  for(let i=0;i<N*N;i++){const t=S.map[i];if(WCAP[t]&&(t==TOWER||near(i%N,i/N|0,1,WATER))){wc+=WCAP[t];watered[i]=1;wq.push(i)}}
+  for(let i=0;i<N*N;i++){const t=S.map[i];if(WCAP[t]&&(t==TOWER||nearF(i%N,i/N|0,1,isWet))){wc+=WCAP[t];watered[i]=1;wq.push(i)}}
   h=0;while(h<wq.length){const i=wq[h++],x=i%N,y=i/N|0;
     for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy;if(!inb(nx,ny))continue;const j=idx(nx,ny);
       if(watered[j]||!wconducts(S.map[j]))continue;const n=need(j);if(wu+n>wc)continue;wu+=n;watered[j]=1;wq.push(j)}}
@@ -271,10 +316,10 @@ function compute(){
     traffic:-Math.round((stats.jam||0)*20),unemp:-Math.min(20,Math.round(Math.max(0,pop-jobs)*0.06)),tax:-Math.round(((tx.r+tx.c+tx.i)/3-9)*2.5)};
   stats.hf=f;stats.happy=Math.round(Math.max(0,Math.min(100,Object.values(f).reduce((a,b)=>a+b,0))));
 }
-const UPKEEP={[ROAD]:.2,[PARK]:.4,[LINE]:.05,[GEN]:2,[POWER]:6,[SOLAR]:3,[TOWER]:1.5,[PUMP]:4,[PIPE]:.03,[BUS]:1.5,[POLICE]:3,[FIRE]:3,[SCHOOL]:3,[HOSP]:5,[UNI]:8,[PLAZA]:.5,[STAD]:6,[MALL]:-6};
+const UPKEEP={[ROAD]:.2,[AVE]:.5,[BRIDGE]:.8,[ABR]:1.6,[PARK]:.4,[LINE]:.05,[GEN]:2,[POWER]:6,[SOLAR]:3,[TOWER]:1.5,[PUMP]:4,[PIPE]:.03,[BUS]:1.5,[POLICE]:3,[FIRE]:3,[SCHOOL]:3,[HOSP]:5,[UNI]:8,[PLAZA]:.5,[STAD]:6,[MALL]:-6};
 function budget(){const emp=Math.min(stats.pop,stats.jobs),tx=S.tax;
   const b={'🏠 Imposto residencial':emp*tx.r*.025,'🏪 Imposto comercial':stats.cj*tx.c*.025,'🏭 Imposto industrial':stats.ij*tx.i*.025};
-  let ex={};for(const k in UPKEEP){const n=stats.c[k]||0;if(n){const v=-n*UPKEEP[k];const name=(k==ROAD?'🛣️ Ruas':k==MALL?'🛍️ Aluguel do shopping':tdef(+k).icon+' '+NAMES[k]);ex[name]=(ex[name]||0)+v}}
+  let ex={};for(const k in UPKEEP){const n=stats.c[k]||0;if(n){const v=-n*UPKEEP[k];const name=(k==ROAD?'🛣️ Ruas':k==AVE?'🚦 Avenidas':isBridge(+k)?'🌉 Pontes':k==MALL?'🛍️ Aluguel do shopping':tdef(+k).icon+' '+NAMES[k]);ex[name]=(ex[name]||0)+v}}
   return Object.assign(b,ex)}
 const quad=a=>{const x=a%N,y=a/N|0;return [idx(x,y),idx(x+1,y),idx(x,y+1),idx(x+1,y+1)]};
 function breakBig(a){for(const j of quad(a))if(S.part[j]==a){S.part[j]=-1;S.lv[j]=3}}
@@ -290,10 +335,10 @@ function tick(){
     if(!ZONE(t)||Math.random()>.3||S.fire[i]||S.flood[i])continue;
     const l=S.lv[i];
     if(S.part[i]>=0){if(S.part[i]==i&&quad(i).some(j=>!powered[j]||!watered[j])&&Math.random()<.15)breakBig(i);continue}
-    if(!near(x,y,2,ROAD)){if(l>0&&Math.random()<.15)S.lv[i]--;continue}
+    if(!nearF(x,y,2,isRoad)){if(l>0&&Math.random()<.15)S.lv[i]--;continue}
     let d=t==RES?stats.dR:t==COM?stats.dC:stats.dI;
     if(t==RES){d-=Math.min(1,pol[i])*.6;d+=count(x,y,3,PARK)*0.05+(near(x,y,5,PLAZA)?.12:0)+edu[i]*.15+hea[i]*.12+(stats.happy-50)/250-(1-Math.min(1,cop[i]))*stats.crime*.2}
-    {let m=0;for(let j=-1;j<=1;j++)for(let k=-1;k<=1;k++)if(get(x+k,y+j)==ROAD)m=Math.max(m,occ[idx(x+k,y+j)]);d-=Math.max(0,m-1.6)*.15}
+    {let m=0;for(let j=-1;j<=1;j++)for(let k=-1;k<=1;k++)if(isRoad(get(x+k,y+j)))m=Math.max(m,load(idx(x+k,y+j)));d-=Math.max(0,m-1.6)*.15}
     if(t==COM)d+=(near(x,y,6,MALL)?.25:0)-(1-Math.min(1,cop[i]))*stats.crime*.2;
     let max=1;if(powered[i])max=2;if(powered[i]&&watered[i])max=3;
     if(max==3&&stats.pop>=1500&&(t!=RES||edu[i]>1.01||stats.pop>=4000))max=4;
@@ -314,6 +359,7 @@ function tick(){
   const b=budget();stats.bud=b;stats.net=Math.round(Object.values(b).reduce((a,c)=>a+c,0));
   S.money+=stats.net;S.day++;S.best=Math.max(S.best||0,stats.pop);
   for(const t of ALL)if(t.unlock&&!S.unlocked[t.id]&&S.best>=t.unlock){S.unlocked[t.id]=1;toast('🔓 Agora disponível: '+t.icon+' '+t.name+'!');sfx('unlock');buildBar()}
+  setRecord(1);
   if(title()!=prevTitle&&stats.pop>0){toast('🎉 Sua cidade agora é: '+title());sfx('unlock')}
   if(S.money<0&&S.day%10==0)toast('⚠️ Cofre negativo! Aumente impostos ou corte gastos.');
   floodTick();disasterTick();checkAch();
@@ -408,7 +454,17 @@ function viewLabel(){const v=VIEWS[view];$('view').textContent=innerWidth<700?v.
 $('view').onclick=()=>{view=(view+1)%VIEWS.length;viewLabel()};
 $('spd').onclick=()=>{speed=speed==0?1:speed==1?3:0;$('spd').textContent=speed==0?'⏸️ Pausado':speed==1?'▶️ 1x':'⏩ 3x'};
 function resetWorld(){cars=[];peds=[];fx=[];occ.fill(0);compute();stats.bud=budget();buildBar();ui();cam.x=0;cam.y=N*HH}
-function newCity(){const nm=($('newname')?.value||'').trim()||tr('Cidade')+' '+(slots().length+1);save();newGame();S.name=nm;cur=Date.now().toString(36);fixS();resetWorld();save();fileUI();toast('🏗️ Nova cidade: '+nm)}
+// escolha do mapa da nova cidade
+let pick='vale';const seeds={},thumbs={};
+const mapSeed=k=>seeds[k]??=Math.random()*1000;
+function thumb(kind){const sd=mapSeed(kind),key=kind+sd;if(thumbs[kind]?.key==key)return thumbs[kind].url;
+  const g=makeMap(kind,sd),c=document.createElement('canvas');c.width=N*4;c.height=N*2;const q=c.getContext('2d');
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=idx(x,y),t=g.map[i];q.fillStyle=t==WATER?'#2f86c4':t==TREE?(kind=='deserto'&&g.sand[i]=='1'?'#6f8f4a':'#2f7a33'):g.sand[i]=='1'?'#e3cd94':'#7fb95e';
+    q.fillRect((x-y+N-1)*2,x+y,4,2)}
+  thumbs[kind]={key,url:c.toDataURL()};return thumbs[kind].url}
+function pickMap(k){pick=k;fileUI()}
+function reroll(){delete seeds[pick];fileUI()}
+function newCity(){const nm=($('newname')?.value||'').trim()||tr('Cidade')+' '+(slots().length+1);save();if(!mapOpen(MAPS.find(m=>m.id==pick)))pick='vale';newGame(pick,mapSeed(pick));delete seeds[pick];S.name=nm;cur=Date.now().toString(36);fixS();resetWorld();save();if($('newname'))$('newname').value='';fileUI();toast('🏗️ Nova cidade: '+nm)}
 function openCity(id){if(id==cur)return;save();let d=null;try{d=JSON.parse(LS.get('vn_city_'+id))}catch(e){}if(!d){toast('Não consegui abrir essa cidade');return}
   S=d;cur=id;fixS();resetWorld();save();fileUI();toast('📂 '+S.name)}
 // janela de pergunta do próprio jogo; o tempo da cidade para enquanto ela está aberta. fn recebe o texto digitado
@@ -423,20 +479,24 @@ function dropCity(id){
 function renCity(){ask({title:'Nome da cidade:',ok:'Salvar nome',value:S.name},n=>{if(n){S.name=n;save();fileUI()}})}
 const VERSAO='1.1.0'; // versão publicada: aparece no rodapé, vai no link de relato e faz as novidades abrirem sozinhas uma vez
 const FOOT='<div class="foot">Vila Nova · feito por <a href="https://paulomunari.com.br" target="_blank" rel="noopener">Paulo Munari</a> · <a href="https://github.com/paulomunari/vila-nova" target="_blank" rel="noopener">GitHub</a> · v'+VERSAO+'</div>';
-function fileUI(){save();const a=slots().sort((x,y)=>y.t-x.t);
+function fileUI(){save();const typed=$('newname')?.value||'';const a=slots().sort((x,y)=>y.t-x.t);
   let h=`<h3>📁 Minhas cidades <span onclick="this.parentNode.parentNode.style.display='none'">✕</span></h3>`;
   for(const m of a){const me=m.id==cur;h+=`<div style="background:${me?'#f0b42922':'#ffffff0d'};border-radius:10px;padding:6px 8px;margin:5px 0">
     <div class="row"><b class="nt">${me?'▶ ':''}${String(m.name).replace(/&/g,'&amp;').replace(/</g,'&lt;')}</b><span style="cursor:pointer" onclick="delCity('${m.id}')">🗑️</span></div>
     <div class="row" style="font-size:11px;opacity:.75"><span>👥 ${f(m.pop||0)} · 📅 Dia ${m.day||1}</span>${me?'<span style="cursor:pointer;opacity:1" onclick="renCity()">✏️ renomear</span>':`<span style="cursor:pointer;color:#f0b429;opacity:1" onclick="openCity('${m.id}')">Abrir ▶</span>`}</div></div>`}
+  h+='<b style="display:block;margin-top:10px">Mapa da nova cidade</b>';
+  for(const m of MAPS){const ok=mapOpen(m);
+    h+=`<button class="mapc ${pick==m.id?'on':''}" ${ok?'':'disabled'} onclick="pickMap('${m.id}')"><img src="${thumb(m.id)}" alt="" width="84" height="42"><span><b>${ok?m.icon:'🔒'} ${m.name}</b><small>${ok?m.desc:f(m.unlock)+' hab. em uma cidade'}</small></span></button>`}
+  h+='<button class="dbtn" style="background:#2a3850" onclick="reroll()">🎲 Sortear outro terreno</button>';
   h+=`<div style="margin-top:8px;display:flex;gap:6px"><input id="newname" placeholder="Nome da nova cidade" style="flex:1;padding:5px 8px;border-radius:8px;border:0;background:#2a3850;color:#fff">
     <button onclick="newCity()" style="border:0;border-radius:8px;background:#f0b429;padding:5px 10px;font-weight:700;cursor:pointer">Criar</button></div>
     <div style="font-size:11px;opacity:.6;margin-top:6px">O jogo salva sozinho a cada poucos dias e ao fechar.</div>
     <div class="nt" style="font-size:11px;color:#ffd166;margin-top:4px;line-height:1.45">${AJ.aviso}</div>`;
-  $('filep').innerHTML=h+FOOT}
+  const sc=$('filep').scrollTop;$('filep').innerHTML=h+FOOT;$('newname').value=typed;$('filep').scrollTop=sc}
 $('langv').textContent=LANG.toUpperCase();$('lang').onclick=()=>{const p=$('langp');const N={pt:'Português',en:'English',es:'Español'};
   p.innerHTML=`<h3>🌐 ${tr('Idioma')} <span onclick="togglePanel('langp')">✕</span></h3><div class="nt">`+LANGS.map(l=>`<div class="lopt ${l==LANG?'on':''}" onclick="${l==LANG?"togglePanel('langp')":`setLang('${l}')`}"><b>${l.toUpperCase()}</b><span>${N[l]}</span>${l==LANG?'<span style="margin-left:auto">✓</span>':''}</div>`).join('')+'</div>';togglePanel('langp')};
 $('fs').onclick=()=>{const d=document;if(d.fullscreenElement||d.webkitFullscreenElement)(d.exitFullscreen||d.webkitExitFullscreen).call(d);else{const e=d.documentElement;(e.requestFullscreen||e.webkitRequestFullscreen)?.call(e)?.catch?.(()=>{})}};
-const HELP={"en": ["Vila Nova: city-building game", "<p>A free city game that runs right in your browser, on desktop or mobile. No install and no sign-up.</p><h2>How to play</h2><ol><li>Build a road and mark residential, commercial and industrial zones next to it. The buildings go up on their own.</li><li>Bring power and water to the zones, or the city stops growing.</li><li>Check the demand bars (R, C and I) to see what the city is asking for.</li><li>Set the taxes: higher taxes bring in more money but make residents less happy.</li><li>Build schools, hospitals, police and fire stations. New buildings unlock as the population grows.</li></ol><p>The game saves by itself in your browser, and you can keep several cities. On a computer, the space bar pauses.</p>"], "es": ["Vila Nova: juego de construir ciudades", "<p>Un juego de ciudades gratis, directo en el navegador, en la PC o en el celular. Sin instalar nada y sin registro.</p><h2>Cómo jugar</h2><ol><li>Abre una calle y marca a su lado las zonas residenciales, comerciales e industriales. Los edificios se construyen solos.</li><li>Lleva energía y agua a las zonas; si no, la ciudad deja de crecer.</li><li>Mira en la demanda (R, C e I) qué está pidiendo la ciudad.</li><li>Ajusta los impuestos: si son altos dan más dinero, pero los habitantes están menos felices.</li><li>Construye escuelas, hospitales, policía y bomberos. Se desbloquean nuevos edificios a medida que aumenta la población.</li></ol><p>El juego se guarda solo en el navegador y puedes tener varias ciudades. En la computadora, la barra espaciadora pausa.</p>"]};if(HELP[LANG]){document.querySelector('#helpp h1').textContent=HELP[LANG][0];$('helpb').innerHTML=HELP[LANG][1]}
+const HELP={"en": ["Vila Nova: city-building game", "<p>A free city game that runs right in your browser, on desktop or mobile. No install and no sign-up.</p><h2>How to play</h2><ol><li>Build a road and mark residential, commercial and industrial zones next to it. The buildings go up on their own.</li><li>Bring power and water to the zones, or the city stops growing.</li><li>Check the demand bars (R, C and I) to see what the city is asking for.</li><li>Set the taxes: higher taxes bring in more money but make residents less happy.</li><li>Build schools, hospitals, police and fire stations. New buildings unlock as the population grows.</li><li>Cross the water with bridges and turn busy roads into avenues. Bigger cities also unlock new maps, in 📁 Cities.</li></ol><p>The game saves by itself in your browser, and you can keep several cities. On a computer, the space bar pauses.</p>"], "es": ["Vila Nova: juego de construir ciudades", "<p>Un juego de ciudades gratis, directo en el navegador, en la PC o en el celular. Sin instalar nada y sin registro.</p><h2>Cómo jugar</h2><ol><li>Abre una calle y marca a su lado las zonas residenciales, comerciales e industriales. Los edificios se construyen solos.</li><li>Lleva energía y agua a las zonas; si no, la ciudad deja de crecer.</li><li>Mira en la demanda (R, C e I) qué está pidiendo la ciudad.</li><li>Ajusta los impuestos: si son altos dan más dinero, pero los habitantes están menos felices.</li><li>Construye escuelas, hospitales, policía y bomberos. Se desbloquean nuevos edificios a medida que aumenta la población.</li><li>Cruza el agua con puentes y cambia las calles llenas por avenidas. Las ciudades más grandes también desbloquean mapas nuevos, en 📁 Ciudades.</li></ol><p>El juego se guarda solo en el navegador y puedes tener varias ciudades. En la computadora, la barra espaciadora pausa.</p>"]};if(HELP[LANG]){document.querySelector('#helpp h1').textContent=HELP[LANG][0];$('helpb').innerHTML=HELP[LANG][1]}
 {const n=(navigator.language||'pt').slice(0,2).toLowerCase(),t={en:'Play in English',es:'Jugar en español'}[n];let g=null;try{g=localStorage.getItem('vn_lang')}catch(e){}
   if(t&&!g&&LANG=='pt'){const b=$('sugl');b.textContent=t;b.lang=n;b.hidden=false;b.parentElement.style.flexWrap='wrap';b.onclick=()=>setLang(n)}} // oferece o idioma, nunca troca sozinho
 // ajuda (novidades, dados e relato); os textos já vêm no idioma certo. Novidade nova: em cima, nos três idiomas
@@ -479,10 +539,10 @@ $('newg').onclick=()=>{togglePanel('filep');if($('filep').style.display=='block'
 addEventListener('keydown',e=>{if(e.target.matches?.('input:not([type=range])'))return;if(e.key=='Escape'){cat=null;setTool(EXTRA[0])}if(e.key==' '){$('spd').click();e.preventDefault()}});
 function inspect(x,y){if(!inb(x,y))return;const i=idx(x,y),t=S.map[i],p=$('infop');
   const yn=v=>v?'✅':'❌';let h=`<h3>${NAMES[t]} <span onclick="this.parentNode.parentNode.style.display='none'">✕</span></h3>`;
-  if(ZONE(t))h+=`Nível: ${'★'.repeat(S.lv[i])||'vazio'}<br>Rua por perto: ${yn(near(x,y,2,ROAD))}<br>`;
+  if(ZONE(t))h+=`Nível: ${'★'.repeat(S.lv[i])||'vazio'}<br>Rua por perto: ${yn(nearF(x,y,2,isRoad))}<br>`;
   if(conducts(t))h+=`Energia: ${yn(powered[i])}<br>`;
   h+=`Água: ${yn(watered[i])}<br>Poluição: ${Math.round(Math.min(1,pol[i])*100)}%<br>Polícia: ${yn(cop[i]>0)} · Bombeiros: ${yn(fir[i]>0)}<br>Educação: ${yn(edu[i]>0)} · Saúde: ${yn(hea[i]>0)}`;
-  if(ZONE(t)){const tips=[];if(!near(x,y,2,ROAD))tips.push('precisa de rua');if(!powered[i])tips.push('precisa de energia para o nível 2');else if(!watered[i])tips.push('precisa de água para o nível 3: ligue a 🚰 caixa d\'água às ruas da cidade com 🟦 encanamento, encostando o cano na caixa e na rua');
+  if(ZONE(t)){const tips=[];if(!nearF(x,y,2,isRoad))tips.push('precisa de rua');if(!powered[i])tips.push('precisa de energia para o nível 2');else if(!watered[i])tips.push('precisa de água para o nível 3: ligue a 🚰 caixa d\'água às ruas da cidade com 🟦 encanamento, encostando o cano na caixa e na rua');
     if(t==RES&&pol[i]>.3)tips.push('poluição atrapalha');if(tips.length)h+=`<div style="margin-top:6px;color:#ffd166">💡 ${tips.join('; ')}</div>`}
   if(S.fire[i])h+='<div style="color:#ff8a65">🔥 Pegando fogo!</div>';
   placeUI();document.querySelectorAll('.panel').forEach(e=>e.style.display='none');p.innerHTML=h;p.style.display='block'}
@@ -490,7 +550,8 @@ function inspect(x,y){if(!inb(x,y))return;const i=idx(x,y),t=S.map[i],p=$('infop
 // ================= conquistas =================
 const cnt=(...ts)=>{let n=0;for(const v of S.map)if(ts.includes(v))n++;return n};
 const ACH=[
- ['road','🛣️','Primeira rua','Construa uma rua',()=>cnt(ROAD)>0,200],
+ ['road','🛣️','Primeira rua','Construa uma rua',()=>cnt(ROAD,AVE)>0,200],
+ ['bridge','🌉','Primeira ponte','Construa uma ponte',()=>cnt(BRIDGE,ABR)>0,500],
  ['pop1','🏠','Primeiros moradores','Tenha 1 habitante',()=>stats.pop>0,300],
  ['light','💡','Luz acesa','Ligue energia na cidade',()=>stats.puse>0,300],
  ['water','🚰','Água na torneira','Leve água até uma zona',()=>{for(let i=0;i<N*N;i++)if(watered[i]&&ZONE(S.map[i])&&S.lv[i])return true},400],
@@ -505,6 +566,7 @@ const ACH=[
  ['rich','💰','Cofre cheio','Junte $50.000',()=>S.money>=50000,0],
  ['bus','🚌','Rede de ônibus','Tenha 5 pontos de ônibus',()=>cnt(BUS)>=5,1000],
  ['flow','🚦','Trânsito livre','Menos de 5% parado com 1.000+ habitantes',()=>stats.pop>=1000&&(stats.jam||0)<.05,2000],
+ ['ave','🚦','Via expressa','Tenha 30 quadrados de avenida',()=>cnt(AVE,ABR)>=30,1500],
  ['green','🌳','Cidade verde','Tenha 20 parques ou praças',()=>cnt(PARK,PLAZA)>=20,1500],
  ['solar','☀️','Energia limpa','Tenha 3 usinas solares',()=>cnt(SOLAR)>=3,2000],
  ['edu','🎓','Cidade do saber','Tenha uma universidade',()=>cnt(UNI)>0,2000],
@@ -526,7 +588,7 @@ function achUI(){const n=ACH.filter(a=>S.ach[a[0]]).length;
 const D={tor:null,met:null,shake:0,shakeAmp:0};
 function flash(){const e=$('flash');e.style.transition='none';e.style.opacity=.7;requestAnimationFrame(()=>{e.style.transition='opacity .8s';e.style.opacity=0})}
 function wreck(i,fireChance=0){const t=S.map[i];if(t==WATER||t==G||t==TREE&&Math.random()<.5)return 0;if(S.part[i]>=0)breakBig(S.part[i]);
-  if(fireChance&&BUILDING(t)&&Math.random()<fireChance){burn(i);return 1}S.map[i]=t==TREE?G:RUBBLE;S.lv[i]=0;delete S.fire[i];fx.push({x:i%N+.5,y:(i/N|0)+.5,t:now,k:'dust'});return 1}
+  if(fireChance&&BUILDING(t)&&Math.random()<fireChance){burn(i);return 1}S.map[i]=isBridge(t)?WATER:t==TREE?G:RUBBLE;S.lv[i]=0;delete S.fire[i];fx.push({x:i%N+.5,y:(i/N|0)+.5,t:now,k:'dust'});return 1}
 function rumble(d,v){noise(d,v,70,0,.5);noise(d*.7,v*.6,160,.1,.6)}
 function lookAt(x,y){const [px,py]=P(x,y);cam.x=px;cam.y=py}
 function disaster(k){if(!stats.pop&&k!='meteor'){toast('Construa uma cidade primeiro 🙂');return}
@@ -535,14 +597,14 @@ function disaster(k){if(!stats.pop&&k!='meteor'){toast('Construa uma cidade prim
   const pick=()=>blds.length?blds[Math.random()*blds.length|0]:idx(N/2|0,N/2|0);
   if(k=='quake'){D.shake=now+3500;D.shakeAmp=9;rumble(3.5,.9);toast('🌋 TERREMOTO! Prédios desabaram.');
     const n=Math.min(blds.length,4+Math.floor(stats.pop/250));for(let j=0;j<n;j++)wreck(pick(),.3);
-    for(let j=0;j<n;j++){const i=Math.random()*N*N|0;if(S.map[i]==ROAD&&Math.random()<.5)wreck(i)}}
+    for(let j=0;j<n;j++){const i=Math.random()*N*N|0;if(isRoad(S.map[i])&&Math.random()<.5)wreck(i)}}
   if(k=='tornado'){const c=pick(),cx=c%N,cy=c/N|0,a=Math.random()*Math.PI*2;
     D.tor={x:cx-Math.cos(a)*14,y:cy-Math.sin(a)*14,vx:Math.cos(a)*1.4,vy:Math.sin(a)*1.4,life:20,seen:{}};lookAt(cx,cy);toast('🌪️ TORNADO se aproximando!');rumble(2,.5)}
   if(k=='meteor'){const c=pick();D.met={x:c%N+.5,y:(c/N|0)+.5,t0:now};lookAt(D.met.x,D.met.y);toast('☄️ Um METEORO está caindo!');tone(900,1.4,'sawtooth',.04,0,.15)}
   if(k=='flood'){const ws=[];for(let i=0;i<N*N;i++)if(S.map[i]==WATER)ws.push(i);if(!ws.length)return;const w=ws[Math.random()*ws.length|0],wx=w%N,wy=w/N|0;let n=0;
-    for(let y=wy-7;y<=wy+7;y++)for(let x=wx-7;x<=wx+7;x++){if(!inb(x,y))continue;const i=idx(x,y),t=S.map[i];if(t==WATER||Math.hypot(x-wx,y-wy)>7)continue;
-      if(near(x,y,2,WATER)){S.flood[i]=6+(Math.random()*4|0);n++}}
-    lookAt(wx,wy);noise(3,.35,400,0,.4);toast('🌊 ENCHENTE! O rio transbordou. Construções alagadas não crescem e podem perder andares.')}
+    for(let y=wy-7;y<=wy+7;y++)for(let x=wx-7;x<=wx+7;x++){if(!inb(x,y))continue;const i=idx(x,y),t=S.map[i];if(isWet(t)||Math.hypot(x-wx,y-wy)>7)continue;
+      if(nearF(x,y,2,isWet)){S.flood[i]=6+(Math.random()*4|0);n++}}
+    lookAt(wx,wy);noise(3,.35,400,0,.4);toast('🌊 ENCHENTE! A água transbordou. Construções alagadas não crescem e podem perder andares.')}
   compute();ui()}
 function disasterTick(){if(!S.dis||stats.pop<300)return;if(!S.nextDis)S.nextDis=S.day+60+(Math.random()*60|0);
   if(S.day>=S.nextDis){S.nextDis=S.day+90+(Math.random()*90|0);const o=['quake','tornado','meteor','flood','tornado','quake'];disaster(o[Math.random()*o.length|0])}}
@@ -644,18 +706,22 @@ function selTiles(){if(!sel)return[];const t=tdef(tool);if(!t||!t.mode)return[];
   if(t.mode=='line'){const st=Math.sign(ex-sx)||1,s2=Math.sign(ey-sy)||1;
     for(let x=sx;x!=ex+st;x+=st)out.push([x,sy]);for(let y=sy+s2;y!=ey+s2;y+=s2)out.push([ex,y]);return out}
   for(let y=Math.min(sy,ey);y<=Math.max(sy,ey);y++)for(let x=Math.min(sx,ex);x<=Math.max(sx,ex);x++)out.push([x,y]);return out}
+// o que a ferramenta de rua, ponte ou avenida constrói neste quadrado: [tipo, custo]
+function roadPlan(x,y){const c=get(x,y),wet=isWet(c),br=unlocked(tdef(BRIDGE));
+  if(tool==AVE)return isAve(c)?null:wet?(br?[ABR,160]:null):[AVE,40];
+  if(isRoad(c))return null;return wet?(br?[BRIDGE,60]:null):[ROAD,10]}
 function canPlace(x,y){const cur=get(x,y);
+  if(isRoad(tool)){const c=cur==LINE||cur==PIPE||cur==G||cur==TREE||cur==RUBBLE||cur==WATER||isRoad(cur);return c&&!!roadPlan(x,y)}
   if(tool=='del')return cur!=G&&cur!=WATER;
   if(cur==tool||cur==WATER)return false;
-  if(tool==ROAD&&(cur==LINE||cur==PIPE))return true;
-  if(tool==PUMP&&!near(x,y,1,WATER))return false;
+  if(tool==PUMP&&!nearF(x,y,1,isWet))return false;
   if(tool==BUS&&!roadNbrs(x,y).length)return false;
   return cur==G||cur==TREE||cur==RUBBLE}
-function selCost(){const t=tdef(tool);let n=0;for(const [x,y] of selTiles())if(canPlace(x,y))n++;return [n,n*t.cost]}
+function selCost(){const t=tdef(tool);let n=0,c=0;for(const [x,y] of selTiles())if(canPlace(x,y)){n++;c+=isRoad(tool)?roadPlan(x,y)[1]:t.cost}return [n,c]}
 function applySel(){const t=tdef(tool);let n=0;
-  for(const [x,y] of selTiles()){if(!canPlace(x,y))continue;if(S.money<t.cost){toast('Dinheiro insuficiente!');sfx('error');break}
-    S.money-=t.cost;n++;if(tool=='del')set(x,y,G);else set(x,y,tool);fx.push({x:x+.5,y:y+.5,t:now,k:'dust'})}
-  if(n){compute();ui();sfx(tool=='del'?'del':tool==ROAD||tool==LINE||tool==PIPE?'road':ZONE(tool)||tool==PARK?'zone':'build')}
+  for(const [x,y] of selTiles()){if(!canPlace(x,y))continue;const [nt,cost]=isRoad(tool)?roadPlan(x,y):[tool,t.cost];if(S.money<cost){toast('Dinheiro insuficiente!');sfx('error');break}
+    S.money-=cost;n++;set(x,y,tool=='del'?(isBridge(get(x,y))?WATER:G):nt);fx.push({x:x+.5,y:y+.5,t:now,k:'dust'})}
+  if(n){compute();ui();sfx(tool=='del'?'del':isRoad(tool)||tool==LINE||tool==PIPE?'road':ZONE(tool)||tool==PARK?'zone':'build')}
   if(n&&WCAP[tool])toast('💧 Agora ligue a caixa d\'água à rua, direto ou com 🟦 encanamento.');
   if(n&&CAP[tool])toast('⚡ Energia ligada! Ela passa por ruas, zonas e fiação conectadas.');
 }
@@ -685,33 +751,35 @@ function updCost(){const el=$('cost');if(!sel||!hover||!tdef(tool)?.cost){el.sty
 // ================= agentes (carros e pedestres) =================
 let cars=[],peds=[],fx=[];const CARC=['#e63946','#f1faee','#ffb703','#219ebc','#8ecae6','#2a9d8f','#e76f51','#333','#7b2cbf'];
 const SHIRT=['#e63946','#457b9d','#f4a261','#2a9d8f','#ffbe0b','#fb5607','#8338ec','#fff'];
-function roadNbrs(x,y){return [[1,0],[-1,0],[0,1],[0,-1]].filter(([dx,dy])=>get(x+dx,y+dy)==ROAD)}
+function roadNbrs(x,y){return [[1,0],[-1,0],[0,1],[0,-1]].filter(([dx,dy])=>isRoad(get(x+dx,y+dy)))}
 function spawnOn(list,mk,cands){if(!cands.length)return;const i=cands[Math.random()*cands.length|0],x=i%N,y=i/N|0,nb=roadNbrs(x,y);
   if(nb.length){const [dx,dy]=nb[Math.random()*nb.length|0];list.push(Object.assign({x,y,dx,dy,t:Math.random()*.4},mk()))}}
 let roadList=[],stopRoads=[],lastRL=0;
-function refreshRoads(){roadList=[];stopRoads=[];for(let i=0;i<N*N;i++)if(S.map[i]==ROAD){roadList.push(i);if(near(i%N,i/N|0,1,BUS))stopRoads.push(i)}}
+function refreshRoads(){roadList=[];stopRoads=[];for(let i=0;i<N*N;i++)if(isRoad(S.map[i])){roadList.push(i);if(near(i%N,i/N|0,1,BUS))stopRoads.push(i)}}
 function move(list,dt,car){for(let k=list.length-1;k>=0;k--){const c=list[k];
-  if(get(c.x,c.y)!=ROAD){list.splice(k,1);continue}
+  if(!isRoad(get(c.x,c.y))){list.splice(k,1);continue}
   if(c.wait>0){c.wait-=dt;c.stop=1;continue}
   let sp=c.v;
-  if(car){for(const o of list){if(o===c||o.dx!=c.dx||o.dy!=c.dy)continue;let gap;
+  if(car){const av=isAve(get(c.x,c.y));if(av)sp*=1.25;
+    for(const o of list){if(o===c||o.dx!=c.dx||o.dy!=c.dy)continue;if(av&&o.ln!=c.ln&&isAve(get(o.x,o.y)))continue;let gap;
       if(o.x==c.x&&o.y==c.y)gap=o.t-c.t;else if(o.x==c.x+c.dx&&o.y==c.y+c.dy)gap=1+o.t-c.t;else continue;
       if(gap>0&&gap<(c.L+o.L)+.12){sp=0;break}}
-    if(sp&&c.t>.5&&roadNbrs(c.x+c.dx,c.y+c.dy).length>=3)sp*=.45}
+    if(sp&&c.t>.5&&roadNbrs(c.x+c.dx,c.y+c.dy).length>=3)sp*=av?.75:.45}
   c.stop=sp==0;
   const pt=c.t;c.t+=dt*sp;
   if(c.line&&pt<.5&&c.t>=.5){const key=c.x+','+c.y;if(c.last!=key&&near(c.x,c.y,1,BUS)){c.wait=1.4;c.last=key}}
-  if(c.t>=1){c.t-=1;c.x+=c.dx;c.y+=c.dy;if(get(c.x,c.y)!=ROAD){list.splice(k,1);continue}
+  if(c.t>=1){c.t-=1;c.x+=c.dx;c.y+=c.dy;if(!isRoad(get(c.x,c.y))){list.splice(k,1);continue}
     let nb=roadNbrs(c.x,c.y).filter(([a,b])=>!(a==-c.dx&&b==-c.dy));if(!nb.length)nb=[[-c.dx,-c.dy]];
+    if(car)nb=nb.flatMap(d=>isAve(get(c.x+d[0],c.y+d[1]))?[d,d]:[d]); // motoristas preferem a avenida
     [c.dx,c.dy]=nb[Math.random()*nb.length|0]}}}
-function updateAgents(dt){const roads=stats.c?.[ROAD]||0;
+function updateAgents(dt){const roads=[ROAD,AVE,BRIDGE,ABR].reduce((a,t)=>a+(stats.c?.[t]||0),0);
   if(now-lastRL>2000){refreshRoads();lastRL=now}
   const want=roads<2?0:Math.min(170,Math.floor((stats.pop/8+stats.jobs/20)*(1-(stats.busF||0)*.45)));
   const wantBus=Math.min(24,Math.round((stats.c?.[BUS]||0)*1.5));
   let nc=0,nb=0;for(const c of cars)c.line?nb++:nc++;
   if(nc<want&&Math.random()<.2)spawnOn(cars,()=>{const q=Math.random();const k=stats.ij>0&&q<.18?'truck':q<.32?'van':'car';
-    const tx=k=='car'&&Math.random()<.1;return {k,L:{car:.17,van:.19,truck:.27}[k],v:(k=='truck'?.6:.8)+Math.random()*.6,c:tx?'#ffcc1f':CARC[Math.random()*CARC.length|0],taxi:tx,side:1}},roadList);
-  if(nb<wantBus&&Math.random()<.05)spawnOn(cars,()=>({k:'bus',line:1,L:.3,v:.65,c:'#f4a300',side:1}),stopRoads.length?stopRoads:roadList);
+    const tx=k=='car'&&Math.random()<.1;return {k,L:{car:.17,van:.19,truck:.27}[k],v:(k=='truck'?.6:.8)+Math.random()*.6,c:tx?'#ffcc1f':CARC[Math.random()*CARC.length|0],taxi:tx,side:1,ln:k=='truck'||Math.random()<.5?1:0}},roadList);
+  if(nb<wantBus&&Math.random()<.05)spawnOn(cars,()=>({k:'bus',line:1,L:.3,v:.65,c:'#f4a300',side:1,ln:1}),stopRoads.length?stopRoads:roadList);
   if(nc>want+4){const k=cars.findIndex(c=>!c.line);if(k>=0)cars.splice(k,1)}
   if(nb>wantBus){const k=cars.findIndex(c=>c.line);if(k>=0)cars.splice(k,1)}
   if(peds.length<(roads<2?0:Math.min(140,Math.floor(stats.pop/8)))&&Math.random()<.15)spawnOn(peds,()=>({v:.15+Math.random()*.12,c:SHIRT[Math.random()*SHIRT.length|0],sk:SKIN[Math.random()*SKIN.length|0],pt:PANTS[Math.random()*PANTS.length|0],hr:HAIR[Math.random()*HAIR.length|0],ph:Math.random()*9,side:Math.random()<.5?1:-1}),roadList);
@@ -802,6 +870,15 @@ function tree(cx,cy,s,c,pine){const base=c||'#2f7a33',sw=cam.z>.8&&!rec?Math.sin
   ctx.fillStyle=base;ctx.beginPath();ctx.arc(ox-2.2*s,oy+.8*s,R*.8,0,7);ctx.arc(ox+.5*s,oy-2*s,R*.85,0,7);ctx.fill();
   ctx.fillStyle=shade(base,1.2);ctx.beginPath();ctx.arc(ox-2*s,oy-3*s,R*.45,0,7);ctx.fill();
   ctx.fillStyle='rgba(255,255,255,.18)';ctx.beginPath();ctx.arc(ox-3*s,oy-4.2*s,R*.2,0,7);ctx.fill()}
+function cactus(cx,cy,s){ctx.fillStyle='rgba(60,40,10,.2)';ctx.beginPath();ctx.ellipse(cx+4*s,cy+1,6*s,2.4*s,0,0,7);ctx.fill();ctx.lineCap='round';
+  for(const [w,c,o] of [[4.4,'#3f7044',0],[1.4,'#6fa56b',-1]]){ctx.strokeStyle=c;ctx.lineWidth=w*s;ctx.beginPath();ctx.moveTo(cx+o*s,cy-1);ctx.lineTo(cx+o*s,cy-17*s);ctx.stroke();ctx.lineWidth=w*.7*s;ctx.beginPath();
+    ctx.moveTo(cx,cy-7*s);ctx.lineTo(cx-6*s+o*s*.6,cy-8*s);ctx.lineTo(cx-6*s+o*s*.6,cy-13*s);ctx.moveTo(cx,cy-5*s);ctx.lineTo(cx+6*s+o*s*.6,cy-6*s);ctx.lineTo(cx+6*s+o*s*.6,cy-10*s);ctx.stroke()}
+  ctx.lineCap='butt';ctx.lineWidth=1}
+function palm(cx,cy,s,r){const sw=cam.z>.8&&!rec?Math.sin(now/1300+cx*.13)*.8*s:0,b=(r-.5)*6*s,tx=cx+b+sw,ty=cy-20*s;
+  ctx.fillStyle='rgba(20,40,20,.2)';ctx.beginPath();ctx.ellipse(cx+5*s,cy+1,8*s,3*s,0,0,7);ctx.fill();
+  ctx.strokeStyle='#8a6238';ctx.lineWidth=2.2*s;ctx.beginPath();ctx.moveTo(cx,cy);ctx.quadraticCurveTo(cx,cy-12*s,tx,ty);ctx.stroke();ctx.lineCap='round';
+  for(let k=0;k<7;k++){const a=k/7*6.28+r*3,ex=tx+Math.cos(a)*10*s,ey=ty+Math.sin(a)*4.5*s+3.5*s;ctx.strokeStyle=k%2?'#3b8a3a':'#4fa045';ctx.lineWidth=2.1*s;ctx.beginPath();ctx.moveTo(tx,ty);ctx.quadraticCurveTo((tx+ex)/2,ty-4*s+Math.sin(a)*2*s,ex,ey);ctx.stroke()}
+  ctx.lineCap='butt';ctx.lineWidth=1}
 const disc=(sz,col)=>{const c=document.createElement('canvas');c.width=c.height=sz;const g=c.getContext('2d');g.fillStyle=col;g.beginPath();g.arc(sz/2,sz/2,sz/2-1,0,7);g.fill();return c},PUFF=disc(64,'rgb(210,210,210)');
 function smoke(sx,sy,r,n,a){if(rec){rec.push([sx,sy,r,n,a]);return}
   for(let k=0;k<n;k++){const s=((now/70+k*25+r*40)%50),q=(3+s/6)*32/31,al=a-s/120;if(al<=0)continue;ctx.globalAlpha=al;ctx.drawImage(PUFF,sx+s/5-q,sy-s-q,q*2,q*2)}ctx.globalAlpha=1}
@@ -812,11 +889,14 @@ const PAL={[RES]:['#e76f51','#f4a261','#e9c46a','#b56576','#f2e8cf','#90be6d','#
 const ROOF=['#9b2226','#ae2012','#6d597a','#3d405b','#7f5539','#264653'];
 const AWN=['#e63946','#2a9d8f','#f4a261','#457b9d','#8338ec'];
 let now=0;
-function sidewalkRoad(x,y){
-  const nb={n:get(x,y-1)==ROAD,e:get(x+1,y)==ROAD,s:get(x,y+1)==ROAD,w:get(x-1,y)==ROAD},det=cam.z>.8;
-  diamond(x,y,'#cbc4b4');
-  const k=.17,x0=x+(nb.w?0:k),x1=x+1-(nb.e?0:k),y0=y+(nb.n?0:k),y1=y+1-(nb.s?0:k);
-  if(det){ctx.strokeStyle='rgba(110,100,85,.22)';ctx.lineWidth=.5;ctx.beginPath();
+function sidewalkRoad(x,y,t){
+  const wide=isAve(t),br=isBridge(t),nb={n:isRoad(get(x,y-1)),e:isRoad(get(x+1,y)),s:isRoad(get(x,y+1)),w:isRoad(get(x-1,y))},det=cam.z>.8;
+  const g=br?(wide?.07:.12):0,X0=x+(nb.w?0:g),X1=x+1-(nb.e?0:g),Y0=y+(nb.n?0:g),Y1=y+1-(nb.s?0:g);
+  if(br){const h=g*32,A=P(X0,Y0),B=P(X1,Y0),C=P(X1,Y1),D=P(X0,Y1); // tabuleiro sobre a água, com as laterais à mostra
+    poly([A,B,C,D],'#cfc8ba');if(!nb.s)poly([D,C,U(C,-h),U(D,-h)],'#8f8878');if(!nb.e)poly([C,B,U(B,-h),U(C,-h)],'#746d60')}
+  else diamond(x,y,'#cbc4b4');
+  const k=br?(wide?.11:.19):wide?.07:.17,x0=x+(nb.w?0:k),x1=x+1-(nb.e?0:k),y0=y+(nb.n?0:k),y1=y+1-(nb.s?0:k);
+  if(det&&!br){ctx.strokeStyle='rgba(110,100,85,.22)';ctx.lineWidth=.5;ctx.beginPath();
     for(let t2=.25;t2<1;t2+=.25){if(!nb.n){ctx.moveTo(...P(x+t2,y));ctx.lineTo(...P(x+t2,y+k))}if(!nb.s){ctx.moveTo(...P(x+t2,y+1-k));ctx.lineTo(...P(x+t2,y+1))}
       if(!nb.w){ctx.moveTo(...P(x,y+t2));ctx.lineTo(...P(x+k,y+t2))}if(!nb.e){ctx.moveTo(...P(x+1-k,y+t2));ctx.lineTo(...P(x+1,y+t2))}}ctx.stroke();ctx.lineWidth=1}
   poly([P(x0,y0),P(x1,y0),P(x1,y1),P(x0,y1)],'#41464e');
@@ -834,10 +914,14 @@ function sidewalkRoad(x,y){
     ctx.strokeStyle='#8c8577';ctx.lineWidth=1.3;poly([P(cx0,cy0),P(cx0+k,cy0),P(cx0+k,cy0+k),P(cx0,cy0+k)],null,'#8c8577')}
   const [cx,cy]=P(x+.5,y+.5);const cnt=nb.n+nb.e+nb.s+nb.w;
   const mids={n:P(x+.5,y),e:P(x+1,y+.5),s:P(x+.5,y+1),w:P(x,y+.5)};
-  if(cnt<=2){ctx.lineWidth=1.2;ctx.strokeStyle='rgba(255,210,80,.9)';ctx.setLineDash([5,5]);ctx.beginPath();for(const d in mids)if(nb[d]){ctx.moveTo(cx,cy);ctx.lineTo(...mids[d])}ctx.stroke();ctx.setLineDash([]);
-    if(det&&(x*13+y*7)%6==0){ctx.fillStyle='#2f3339';ctx.beginPath();ctx.ellipse(...P(x+.38,y+.62),2.6,1.3,0,0,7);ctx.fill();ctx.strokeStyle='#5a5f66';ctx.lineWidth=.5;ctx.stroke()}}
+  if(cnt<=2&&wide){// avenida: faixa dupla amarela no meio e divisão das faixas de cada sentido
+    const D={n:[0,-1],e:[1,0],s:[0,1],w:[-1,0]},ln=o=>{for(const d in D)if(nb[d]){const [a,b]=D[d];ctx.moveTo(...P(x+.5+b*o,y+.5+a*o));ctx.lineTo(...P(x+.5+a*.5+b*o,y+.5+b*.5+a*o))}};
+    ctx.lineWidth=.8;ctx.strokeStyle='rgba(255,210,80,.95)';ctx.beginPath();ln(.018);ln(-.018);ctx.stroke();
+    ctx.strokeStyle='rgba(255,255,255,.75)';ctx.setLineDash([4,5]);ctx.beginPath();ln(.2);ln(-.2);ctx.stroke();ctx.setLineDash([])}
+  else if(cnt<=2){ctx.lineWidth=1.2;ctx.strokeStyle='rgba(255,210,80,.9)';ctx.setLineDash([5,5]);ctx.beginPath();for(const d in mids)if(nb[d]){ctx.moveTo(cx,cy);ctx.lineTo(...mids[d])}ctx.stroke();ctx.setLineDash([]);
+    if(det&&!br&&(x*13+y*7)%6==0){ctx.fillStyle='#2f3339';ctx.beginPath();ctx.ellipse(...P(x+.38,y+.62),2.6,1.3,0,0,7);ctx.fill();ctx.strokeStyle='#5a5f66';ctx.lineWidth=.5;ctx.stroke()}}
   else{// faixas de pedestre (zebra) em cada braço do cruzamento
-    ctx.fillStyle='rgba(255,255,255,.82)';const a0=.03,a1=.13,n=5;
+    ctx.fillStyle='rgba(255,255,255,.82)';const a0=.03,a1=.13,n=wide?8:5;
     for(const d in nb){if(!nb[d])continue;for(let j=0;j<n;j++){const u0=k+(1-2*k)*(j+.2)/n,u1=k+(1-2*k)*(j+.75)/n;let q;
       if(d=='n')q=[P(x+u0,y+a0),P(x+u1,y+a0),P(x+u1,y+a1),P(x+u0,y+a1)];
       else if(d=='s')q=[P(x+u0,y+1-a1),P(x+u1,y+1-a1),P(x+u1,y+1-a0),P(x+u0,y+1-a0)];
@@ -845,8 +929,14 @@ function sidewalkRoad(x,y){
       else q=[P(x+1-a1,y+u0),P(x+1-a0,y+u0),P(x+1-a0,y+u1),P(x+1-a1,y+u1)];
       poly(q,'rgba(255,255,255,.82)')}}}
   ctx.lineWidth=1;
+  if(wide&&cnt>2)for(const [u,v] of [[.05,.95],[.95,.05]]){const [sx,sy]=P(x+u,y+v);ctx.fillStyle='#3a3f45';ctx.fillRect(sx-.6,sy-13,1.2,13);ctx.fillRect(sx-1.5,sy-18,3,6); // semáforo
+    ['#e63946','#ffd23f','#43d17a'].forEach((q,j)=>{ctx.fillStyle=q;ctx.fillRect(sx-.7,sy-17.4+j*1.8,1.4,1.3)})}
+  if(br){ctx.strokeStyle=wide?'#e07a5f':'#f1ede2';ctx.lineWidth=1.1;ctx.beginPath(); // guarda-corpo
+    for(const [on,p,q] of [[!nb.n,[X0,Y0],[X1,Y0]],[!nb.w,[X0,Y0],[X0,Y1]],[!nb.s,[X0,Y1],[X1,Y1]],[!nb.e,[X1,Y0],[X1,Y1]]]){if(!on)continue;const a=P(...p),b=P(...q);
+      ctx.moveTo(...U(a,4));ctx.lineTo(...U(b,4));for(let j=0;j<=4;j++){const m=lerp(a,b,j/4);ctx.moveTo(...m);ctx.lineTo(...U(m,4))}}ctx.stroke();ctx.lineWidth=1}
   // poste com braço
-  if((x*7+y*3)%4==0){const [px,py]=P(x+.08,y+.08),[hx,hy]=P(x+.2,y+.2);ctx.fillStyle='#4a4e54';ctx.fillRect(px-.7,py-17,1.4,17);
+  const lp=br?g+.02:wide?.03:.08;
+  if((x*7+y*3)%4==0){const [px,py]=P(x+lp,y+lp),[hx,hy]=P(x+.2,y+.2);ctx.fillStyle='#4a4e54';ctx.fillRect(px-.7,py-17,1.4,17);
     ctx.strokeStyle='#4a4e54';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(px,py-17);ctx.quadraticCurveTo(px+1,py-19,hx,hy-17);ctx.stroke();
     ctx.fillStyle=night>.3?'#fff6c0':'#9aa0a6';ctx.beginPath();ctx.ellipse(hx,hy-16.5,2.2,1,0,0,7);ctx.fill();if(night>.3)lights.push([hx,hy-15,'l'])}
 }
@@ -857,9 +947,9 @@ const SPR_TOP={[RES]:[0,34,34,54,116],[COM]:[0,38,48,84,128],[IND]:[0,40,50,56,6
 // reserva espaço numa folha; tamanhos iguais reaproveitam o lugar de quem saiu
 // serviços e parques: a parte parada vira imagem e live() desenha por cima só o que se mexe
 const SERV=new Set([PARK,PLAZA,SCHOOL,POWER,TOWER,HOSP,GEN,SOLAR,POLICE,FIRE,UNI,MALL,STAD,PUMP,BUS]),busQ=()=>Math.min(4,1+((stats.pop/60)|0));
-const ROADS=[ROAD],LEISURE=[PARK,ROAD,PLAZA],nbMask=(x,y,ts)=>ts.includes(get(x,y-1))*1+ts.includes(get(x+1,y))*2+ts.includes(get(x,y+1))*4+ts.includes(get(x-1,y))*8;
+const ROADS=[ROAD,AVE,BRIDGE,ABR],LEISURE=[PARK,PLAZA,...ROADS],nbMask=(x,y,ts)=>ts.includes(get(x,y-1))*1+ts.includes(get(x+1,y))*2+ts.includes(get(x,y+1))*4+ts.includes(get(x-1,y))*8;
 const ZGC=(t,l)=>t==IND?'#a49c88':t==COM?'#bfc3c6':l<=2?'#7fb05f':'#c9c3b5';
-const paint=(i,x,y,t,l)=>t==ROAD?sidewalkRoad(x,y):l>=10?drawTile(x,y):l==5?drawBig(x,y,t,i):drawZone(x,y,t,l);
+const paint=(i,x,y,t,l)=>isRoad(t)?sidewalkRoad(x,y,t):l>=10?drawTile(x,y):l==5?drawBig(x,y,t,i):drawZone(x,y,t,l);
 function slot(w,h){const key=w+'x'+h;
   for(const p of pages){const fr=p.free[key];if(fr&&fr.length){p.live++;const [x,y]=fr.pop();return {p,x,y,w,h,key}}}
   for(const p of pages){for(const sh of p.sh)if(sh.h>=h&&sh.h<=h*1.15&&sh.x+w<=PG){const x=sh.x;sh.x+=w;p.live++;return {p,x,y:sh.y,w,h,key}}
@@ -878,7 +968,7 @@ function sprite(i,x,y,t,l){
   const lit=powered[i]?1:0,n=night>.3?1:0,sc=dpr*cam.z*sprQ,seed=S.seed||0,s=spr.get(i);
   const hard=!s||s.t!=t||s.l!=l||s.seed!=seed;
   if(hard||s.lit!=lit||s.n!=n||(s.sc!=sc&&now-zoomT>120))queue.push([i,x,y,t,l,lit,n,seed,hard]);
-  if(hard){if(l<10||t==ROAD)paint(i,x,y,t,l);else{raw=1;try{drawTile(x,y)}finally{raw=0}}return} // ainda sem imagem: desenha direto
+  if(hard){if(l<10||isRoad(t))paint(i,x,y,t,l);else{raw=1;try{drawTile(x,y)}finally{raw=0}}return} // ainda sem imagem: desenha direto
   s.f=frame;blit(s);if(s.live)live(i,x,y,t);
   for(const k of s.smk)smoke(...k);
   for(const k of s.lt)lights.push(k);
@@ -890,11 +980,11 @@ function sprBuild(){const t0=performance.now();if(!queue.length)return;
     const s=makeSprite(i,x,y,t,l);if(!s){wipe();queue=[];return}Object.assign(s,{t,l,seed,lit,n,f:frame})}
   queue=[]}
 function makeSprite(i,x,y,t,l){
-  const sc=dpr*cam.z*sprQ,big=l==5,[ox,oy]=P(x,y),T=big?-172:l>=10?(t==ROAD?-22:-42):-SPR_TOP[t][l],mc=ctx,ml=lights;
+  const sc=dpr*cam.z*sprQ,big=l==5,[ox,oy]=P(x,y),T=big?-172:l>=10?(isRoad(t)?-22:-42):-SPR_TOP[t][l],mc=ctx,ml=lights;
   // canto em pixel inteiro, para a cópia sair igual ao desenho direto
   const area=(L,R,B)=>{const X=Math.floor((ox+L)*sc),Y=Math.floor((oy+T)*sc);return {X,Y,w:Math.ceil((R-L)*sc)+1,h:Math.ceil((B-T)*sc)+1}};
   const open=(a,o)=>{const g=a.p.g;g.save();g.beginPath();g.rect(a.x,a.y,a.w,a.h);g.clip();g.clearRect(a.x,a.y,a.w,a.h);g.setTransform(sc,0,0,sc,a.x-o.X,a.y-o.Y);return g};
-  const o=big?area(-70,82,70):t==ROAD?area(-34,34,34):l>=10?area(-42,46,40):area(-38,58,38),a=room(o.w,o.h);if(!a)return null;
+  const o=big?area(-70,82,70):isRoad(t)?area(-34,34,34):l>=10?area(-42,46,40):area(-38,58,38),a=room(o.w,o.h);if(!a)return null;
   let lt,smk;ctx=open(a,o);lights=[];rec=[];raw=1;
   const still=l>=10&&cam.z<=.8&&(t==PARK||t==PLAZA||t==TREE);rec.still=still; // de longe, parque e praça ficam parados
   try{paint(i,x,y,t,l)}finally{ctx.restore();lt=lights;smk=rec;ctx=mc;lights=ml;rec=null;raw=0}
@@ -932,7 +1022,7 @@ function live(i,x,y,t){
 function drawTile(x,y){
   const i=idx(x,y),t=S.map[i],l=S.lv[i],r=rnd(i+(S.seed||0));
   const [cx,cy]=P(x+.5,y+.5);
-  if(t==WATER){const det=cam.z>.8,lw=(dx,dy)=>{const n=get(x+dx,y+dy);return n!=WATER&&n!=-1};
+  if(isWet(t)){const det=cam.z>.8,lw=(dx,dy)=>{const n=get(x+dx,y+dy);return !isWet(n)&&n!=-1};
     diamond(x,y,'#2f86c4');
     const E={n:[P(x,y),P(x+1,y)],s:[P(x,y+1),P(x+1,y+1)],w:[P(x,y),P(x,y+1)],e:[P(x+1,y),P(x+1,y+1)]},nb={n:lw(0,-1),s:lw(0,1),w:lw(-1,0),e:lw(1,0)};
     // água rasa e espuma junto às margens
@@ -945,17 +1035,20 @@ function drawTile(x,y){
     // ondas e brilhos
     ctx.strokeStyle='rgba(255,255,255,.3)';ctx.lineWidth=.9;ctx.beginPath();for(let k=0;k<2;k++){const ph=(now/2600+r*3+k*.5)%1,wx=cx-10+ph*18+k*4,wy=cy-4+k*6+r*2;ctx.moveTo(wx,wy);ctx.quadraticCurveTo(wx+2.5,wy-1.6,wx+5,wy)}ctx.stroke();ctx.lineWidth=1;
     if(det){const g=(now/900+r*10)%3;if(g<1){ctx.fillStyle=`rgba(255,255,255,${.7*Math.sin(g*Math.PI)})`;const gx=cx-8+r*16,gy=cy-3+rnd(i*7)*6;ctx.fillRect(gx-1.2,gy-.3,2.4,.6);ctx.fillRect(gx-.3,gy-1.2,.6,2.4)}
-      if(r>.9&&!nb.n&&!nb.s&&!nb.e&&!nb.w){ctx.fillStyle='#4f8f3f';ctx.beginPath();ctx.ellipse(cx+5,cy+2,2.6,1.3,0,0,7);ctx.fill();ctx.fillStyle='#ff9ec4';ctx.fillRect(cx+4.5,cy+.8,1.2,1.2)}}
-    return}
-  if(t==ROAD){sprite(i,x,y,t,10+nbMask(x,y,ROADS));return}
+      if(r>.9&&S.kind!='litoral'&&S.kind!='ilhas'&&!nb.n&&!nb.s&&!nb.e&&!nb.w){ctx.fillStyle='#4f8f3f';ctx.beginPath();ctx.ellipse(cx+5,cy+2,2.6,1.3,0,0,7);ctx.fill();ctx.fillStyle='#ff9ec4';ctx.fillRect(cx+4.5,cy+.8,1.2,1.2)}}
+    if(t==WATER)return}
+  if(isRoad(t)){sprite(i,x,y,t,10+nbMask(x,y,ROADS));return}
   if(!raw&&!S.fire[i]&&(SERV.has(t)||t==TREE&&cam.z<=.8)){sprite(i,x,y,t,10+(t==BUS?busQ():SERV.has(t)&&t!=PARK?0:nbMask(x,y,LEISURE)));return}
   if(ZONE(t)&&l&&S.part[i]<0&&!S.fire[i]){sprite(i,x,y,t,l);if(!powered[i]&&(now/500|0)%2){ctx.font='12px sans-serif';ctx.fillText('⚡',cx-6,cy-30-l*6)}return}
   let gc=`hsl(${98+r*10},42%,${43+r*5}%)`;
+  const sandy=S.sand?.[i]=='1';if(sandy)gc=`hsl(${42+r*4},52%,${70+r*5}%)`;
   if(ZONE(t))gc=l?(t==IND?'#a49c88':t==COM?'#bfc3c6':l<=2?'#7fb05f':'#c9c3b5'):ZC[t];
   if(t==PARK)gc='#5aa846';if(t==PLAZA||t==MALL)gc='#d9cfb4';if([HOSP,POLICE,FIRE].includes(t))gc='#c9c1a8';if(t==SCHOOL||t==UNI)gc='#7fb05f';if(t==POWER||t==TOWER||t==GEN||t==PUMP)gc='#a3a39a';if(t==SOLAR)gc='#7aa35a';if(t==STAD)gc='#5ea94a';if(t==RUBBLE)gc='#7b6f60';
-  if(t!=ROAD)diamond(x,y,gc);
+  diamond(x,y,gc);
   if(S.part[i]>=0){const a=S.part[i],ax=a%N,ay=a/N|0;if(x==ax+1&&y==ay+1)sprite(a,ax,ay,t,5);return}
+  if(t==G&&sandy){if(r>.7){ctx.fillStyle='rgba(150,115,60,.35)';ctx.fillRect(cx-8+r*14,cy-2+r*3,4,1);ctx.fillRect(cx-2+r*6,cy+3-r*3,3,1)}return}
   if(t==G){if(r>.85){ctx.fillStyle=r>.93?'#f6e58d':'#ffffffaa';ctx.fillRect(cx-6+r*10,cy-2,2,2)}return}
+  if(t==TREE&&(sandy||S.kind=='deserto')){sandy&&S.kind=='deserto'?cactus(cx-5+r*10,cy+2,.8+r*.4):palm(cx-5+r*10,cy+2,.85+r*.35,r);return}
   if(t==TREE){const k=1+(r*3|0);for(let n=0;n<k;n++)tree(cx-10+rnd(i+n)*20,cy-3+rnd(i*2+n)*8,.8+rnd(i+n*5)*.4,n%2?'#2f7a33':'#3b8a3a',rnd(i*5+n)<.35);return}
 
   if(t==RUBBLE){for(let k=0;k<6;k++){ctx.fillStyle=k%2?'#5c544a':'#9a8f80';ctx.fillRect(cx-12+rnd(i+k)*22,cy-4+rnd(i*3+k)*8,4,3)}return}
@@ -975,7 +1068,7 @@ function drawTile(x,y){
   if(t==PARK){const v=(r*7|0)%3,det=cam.z>.8,Q=(u,w)=>P(x+u,y+w);
     if(det)for(let k=0;k<4;k+=2)poly([Q(k*.25,0),Q(k*.25+.25,0),Q(k*.25+.25,1),Q(k*.25,1)],'rgba(255,255,255,.05)');
     ctx.strokeStyle='#e6d6a8';ctx.lineWidth=4;ctx.lineCap='round';ctx.beginPath();let any=0;
-    for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const n=get(x+dx,y+dy);if(n==PARK||n==ROAD||n==PLAZA){ctx.moveTo(cx,cy);ctx.lineTo(...Q(.5+dx*.5,.5+dy*.5));any=1}}
+    for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const n=get(x+dx,y+dy);if(n==PARK||isRoad(n)||n==PLAZA){ctx.moveTo(cx,cy);ctx.lineTo(...Q(.5+dx*.5,.5+dy*.5));any=1}}
     if(!any){ctx.moveTo(...Q(.5,0));ctx.lineTo(...Q(.5,1))}ctx.stroke();ctx.strokeStyle='rgba(0,0,0,.08)';ctx.lineWidth=1;ctx.stroke();ctx.lineCap='butt';
     ctx.fillStyle='#e6d6a8';ctx.beginPath();ctx.ellipse(cx,cy,5,2.5,0,0,7);ctx.fill();
     
@@ -1067,7 +1160,7 @@ function drawTile(x,y){
     ctx.fillStyle='rgba(255,255,255,.2)';ctx.beginPath();ctx.moveTo(cx-12,cy-H-13);ctx.lineTo(cx,cy-H-21);ctx.lineTo(cx-2,cy-H-8);ctx.fill();return}
   // ---- zonas ----
   if(!l){const pts=[P(x+.12,y+.12),P(x+.88,y+.12),P(x+.88,y+.88),P(x+.12,y+.88)];ctx.setLineDash([3,3]);poly(pts,null,shade(ZC[t],.6));ctx.setLineDash([]);
-    if(!near(x,y,2,ROAD)){ctx.font='11px sans-serif';ctx.fillText('🚫',cx-7,cy+4)}return}
+    if(!nearF(x,y,2,isRoad)){ctx.font='11px sans-serif';ctx.fillText('🚫',cx-7,cy+4)}return}
 }
 function drawZone(x,y,t,l){const i=idx(x,y),r=rnd(i+(S.seed||0)),[cx,cy]=P(x+.5,y+.5);
   diamond(x,y,ZGC(t,l));const pal=PAL[t],col=pal[(r*pal.length)|0],lit=powered[i],v=(r*97|0)%3,rc=ROOF[(r*11|0)%ROOF.length];
@@ -1151,7 +1244,10 @@ function ob(x,y,c,f0,f1,hw,z,h,col,o={}){let x0,x1,y0,y1;
   box(Math.min(x0,x1),Math.min(y0,y1),Math.max(x0,x1),Math.max(y0,y1),h,col,Object.assign({z,noshadow:1},o))}
 const GL='#bfe3f2';
 const TINT='#2e3d4f';
-function drawCar(c){const [x,y]=agentPos(c,.17),L=c.L,big=c.k=='bus'||c.k=='truck',hw=big?.11:.095,det=cam.z>.8;
+// distância do meio da pista, passando aos poucos de um tipo de via para o outro
+const carOff=(c,t)=>isAve(t)?(c.ln?.29:.11):.17,pedOff=(p,t)=>t==AVE?.47:t==ABR?.4:t==BRIDGE?.33:.42;
+const sideOff=(a,fn)=>{const p=fn(a,get(a.x,a.y)),q=fn(a,get(a.x+a.dx,a.y+a.dy));return p+(q-p)*a.t};
+function drawCar(c){const [x,y]=agentPos(c,sideOff(c,carOff)),L=c.L,big=c.k=='bus'||c.k=='truck',hw=big?.11:.095,det=cam.z>.8;
   const [sx,sy]=P(x,y);ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(sx+2,sy+1,L*30,L*16,0,0,7);ctx.fill();
   const at=(a,b,z)=>{const [px,py]=P(x+(c.dx?c.dx*a:b),y+(c.dy?c.dy*a:b));return [px,py-z]};
   for(const a of[-L*.62,L*.62])for(const b of[-hw*1.02,hw*1.02]){const [wx,wy]=at(a,b,1);ctx.fillStyle='#151515';ctx.beginPath();ctx.ellipse(wx,wy,1.8,1.3,0,0,7);ctx.fill();if(det){ctx.fillStyle='#8d949b';ctx.beginPath();ctx.ellipse(wx,wy,.7,.5,0,0,7);ctx.fill()}}
@@ -1168,7 +1264,7 @@ function drawCar(c){const [x,y]=agentPos(c,.17),L=c.L,big=c.k=='bus'||c.k=='truc
   // faróis e lanternas
   for(const b of[-hw*.6,hw*.6]){const f=at(L*1.005,b,2.2),r2=at(-L*1.005,b,2.2);ctx.fillStyle=lit?'#fffbe6':'#f6f0d8';ctx.fillRect(f[0]-.8,f[1]-.6,1.6,1.2);ctx.fillStyle=lit?'#ff3b3b':'#b3261e';ctx.fillRect(r2[0]-.8,r2[1]-.6,1.6,1.2);
     if(lit){lights.push([f[0],f[1],'h']);lights.push([r2[0],r2[1],'t'])}}}
-function drawPed(p){const [x,y]=agentPos(p,.42);const [sx,sy]=P(x,y);const ph=now/140+p.ph,sw=Math.sin(ph)*1.6,bob=Math.abs(Math.cos(ph))*.5;
+function drawPed(p){const [x,y]=agentPos(p,sideOff(p,pedOff));const [sx,sy]=P(x,y);const ph=now/140+p.ph,sw=Math.sin(ph)*1.6,bob=Math.abs(Math.cos(ph))*.5;
   ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.ellipse(sx+1,sy,2.5,1,0,0,7);ctx.fill();
   ctx.strokeStyle=p.pt;ctx.lineWidth=1.3;ctx.beginPath();ctx.moveTo(sx,sy-4-bob);ctx.lineTo(sx+sw,sy);ctx.moveTo(sx,sy-4-bob);ctx.lineTo(sx-sw,sy);ctx.stroke();
   ctx.fillStyle=p.c;ctx.fillRect(sx-1.4,sy-8.2-bob,2.8,4.4);
@@ -1197,7 +1293,7 @@ function draw(){
     if(view==2&&wconducts(t))diamond(x,y,watered[i]?'rgba(40,140,255,.4)':'rgba(255,40,40,.35)');
     if(view==3){if(cop[i]>0)diamond(x,y,`rgba(60,110,255,${cop[i]*.4})`);if(fir[i]>0)diamond(x,y,`rgba(255,70,40,${fir[i]*.3})`)}
     if(view==4&&pol[i]>.02)diamond(x,y,`rgba(120,80,30,${Math.min(.6,pol[i]*.6)})`);
-    if(view==6){if(t==ROAD){const o=occ[i];diamond(x,y,o<.8?'rgba(60,220,90,.55)':o<1.6?'rgba(255,200,40,.6)':'rgba(255,50,40,.65)')}else if(busc[i]>0)diamond(x,y,`rgba(42,157,143,${busc[i]*.3})`)}
+    if(view==6){if(isRoad(t)){const o=load(i);diamond(x,y,o<.8?'rgba(60,220,90,.55)':o<1.6?'rgba(255,200,40,.6)':'rgba(255,50,40,.65)')}else if(busc[i]>0)diamond(x,y,`rgba(42,157,143,${busc[i]*.3})`)}
     if(view==5&&edu[i]>0)diamond(x,y,`rgba(180,90,255,${Math.min(.5,edu[i]*.35)})`);
     if(tiles.has(x+','+y))diamond(x,y,canPlace(x,y)?'rgba(255,255,255,.35)':'rgba(255,60,60,.35)','#fff');
     const ag=at[x+','+y];if(ag)for(const [a,k] of ag)k?drawPed(a):drawCar(a);
