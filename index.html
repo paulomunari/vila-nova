@@ -805,6 +805,7 @@ function box(x0,y0,x1,y1,h,col,o={}){
   const a=P(x0,y0),b=P(x1,y0),c=P(x1,y1),d=P(x0,y1),z=o.z||0;
   const A=U(a,z),B=U(b,z),C=U(c,z),D=U(d,z);
   if(!z&&!o.noshadow)poly([c,[c[0]+h*.55,c[1]+h*.14],[b[0]+h*.55,b[1]+h*.14],b],'rgba(20,30,20,.22)');
+  if(rec)lights.push([[D,C,B,U(B,h),U(A,h),U(D,h)],0,'o']);
   poly([D,C,U(C,h),U(D,h)],shade(col,.84));
   poly([C,B,U(B,h),U(C,h)],shade(col,.64));
   // luz suave no alto, base escura
@@ -881,6 +882,7 @@ function palm(cx,cy,s,r){const sw=cam.z>.8&&!rec?Math.sin(now/1300+cx*.13)*.8*s:
   ctx.lineCap='butt';ctx.lineWidth=1}
 const disc=(sz,col)=>{const c=document.createElement('canvas');c.width=c.height=sz;const g=c.getContext('2d');g.fillStyle=col;g.beginPath();g.arc(sz/2,sz/2,sz/2-1,0,7);g.fill();return c},PUFF=disc(64,'rgb(210,210,210)');
 function smoke(sx,sy,r,n,a){if(rec){rec.push([sx,sy,r,n,a]);return}
+  if(cam.z<=.6&&n>2)n=2;
   for(let k=0;k<n;k++){const s=((now/70+k*25+r*40)%50),q=(3+s/6)*32/31,al=a-s/120;if(al<=0)continue;ctx.globalAlpha=al;ctx.drawImage(PUFF,sx+s/5-q,sy-s-q,q*2,q*2)}ctx.globalAlpha=1}
 function flames(cx,cy,h){for(let k=0;k<5;k++){const fl=Math.sin(now/90+k*2)*4;ctx.fillStyle=k%2?'#ff9f1c':'#ffd23f';ctx.beginPath();const bx=cx-12+k*6;ctx.moveTo(bx-5,cy-h*.3);ctx.lineTo(bx,cy-h-10-fl);ctx.lineTo(bx+5,cy-h*.3);ctx.fill()}
   smoke(cx,cy-h-12,0,3,.6);lights.push([cx,cy-h,'f'])}
@@ -941,7 +943,7 @@ function sidewalkRoad(x,y,t){
     ctx.fillStyle=night>.3?'#fff6c0':'#9aa0a6';ctx.beginPath();ctx.ellipse(hx,hy-16.5,2.2,1,0,0,7);ctx.fill();if(night>.3)lights.push([hx,hy-15,'l'])}
 }
 // ---- prédios como imagem pronta: desenha uma vez e copia a cada quadro ----
-let rec=null,raw=0,glows=[],frame=0,sprQ=1,zoomT=0,zoomS=0,queue=[];const spr=new Map(),pages=[];
+let rec=null,raw=0,frame=0,sprQ=1,zoomT=0,zoomS=0,queue=[];const spr=new Map(),pages=[],sprPg=pages,qF=new Int32Array(N*N);
 const PG=2048,PG_MAX=innerWidth<900||(navigator.deviceMemory||8)<=4?6:12; // folhas de 2048×2048 (16 MB cada)
 const SPR_TOP={[RES]:[0,34,34,54,116],[COM]:[0,38,48,84,128],[IND]:[0,40,50,56,62]};
 // reserva espaço numa folha; tamanhos iguais reaproveitam o lugar de quem saiu
@@ -950,12 +952,12 @@ const SERV=new Set([PARK,PLAZA,SCHOOL,POWER,TOWER,HOSP,GEN,SOLAR,POLICE,FIRE,UNI
 const ROADS=[ROAD,AVE,BRIDGE,ABR],LEISURE=[PARK,PLAZA,...ROADS],nbMask=(x,y,ts)=>ts.includes(get(x,y-1))*1+ts.includes(get(x+1,y))*2+ts.includes(get(x,y+1))*4+ts.includes(get(x-1,y))*8;
 const ZGC=(t,l)=>t==IND?'#a49c88':t==COM?'#bfc3c6':l<=2?'#7fb05f':'#c9c3b5';
 const paint=(i,x,y,t,l)=>isRoad(t)?sidewalkRoad(x,y,t):l>=10?drawTile(x,y):l==5?drawBig(x,y,t,i):drawZone(x,y,t,l);
-function slot(w,h){const key=w+'x'+h;
+function slot(w,h,pages=sprPg,max=PG_MAX){const key=w+'x'+h;
   for(const p of pages){const fr=p.free[key];if(fr&&fr.length){p.live++;const [x,y]=fr.pop();return {p,x,y,w,h,key}}}
   for(const p of pages){for(const sh of p.sh)if(sh.h>=h&&sh.h<=h*1.15&&sh.x+w<=PG){const x=sh.x;sh.x+=w;p.live++;return {p,x,y:sh.y,w,h,key}}
     if(p.y+h<=PG){const sh={y:p.y,h,x:w};p.y+=h;p.sh.push(sh);p.live++;return {p,x:0,y:sh.y,w,h,key}}}
-  if(pages.length>=PG_MAX)return null;
-  const c=document.createElement('canvas');c.width=c.height=PG;c.addEventListener('contextrestored',()=>{spr.clear();pages.length=0});pages.push({c,g:c.getContext('2d'),sh:[],y:0,live:0,free:{}});return slot(w,h)}
+  if(pages.length>=max)return null;
+  const c=document.createElement('canvas');c.width=c.height=PG;c.addEventListener('contextrestored',()=>{spr.clear();sprPg.length=0;segs.clear();segPg.length=0});pages.push({c,g:c.getContext('2d'),sh:[],y:0,live:0,free:{}});return slot(w,h,pages,max)}
 function unslot(a){if(!a)return;const p=a.p;if(--p.live<=0){p.live=0;p.sh=[];p.y=0;p.free={}}else (p.free[a.key]??=[]).push([a.x,a.y])}
 function drop(i){const s=spr.get(i);if(s){unslot(s.a);unslot(s.b);spr.delete(i)}}
 // folhas cheias: esvazia e refaz. Se a mesma cena encher de novo logo em seguida, aí sim reduz a resolução
@@ -963,16 +965,31 @@ let wipeF=-999;function wipe(){if(frame-wipeF<240&&sprQ>.5)sprQ*=.8;wipeF=frame;
 function room(w,h){let a=slot(w,h);if(a)return a;
   for(const [k,s] of spr)if(s.f<frame-1)drop(k);
   return slot(w,h)}
+// camada das luzes: segue a mesma ordem da cidade, e o prédio da frente apaga as luzes que estão atrás dele
+const lum=document.createElement('canvas').getContext('2d'),glow=s=>lum.drawImage(s.b.p.c,s.b.x,s.b.y,s.b.w,s.b.h,s.gx,s.gy,s.gw,s.gh);let fires=[];
+// bolinhas dos faróis (cima) e lanternas (baixo) já prontas
+const DOT=(()=>{const c=document.createElement('canvas');c.width=32;c.height=64;const g=c.getContext('2d');[['rgb(255,240,180)',16],['rgb(255,45,45)',48]].forEach(([q,y])=>{g.fillStyle=q;g.beginPath();g.arc(16,y,15,0,7);g.fill()});return c})();
+function lumStart(){const k=dpr>1.5?.5:1,w=Math.ceil(cv.width*k),h=Math.ceil(cv.height*k);if(lum.canvas.width!=w||lum.canvas.height!=h){lum.canvas.width=w;lum.canvas.height=h}
+  lum.setTransform(1,0,0,1,0,0);lum.clearRect(0,0,w,h);lum.setTransform(dpr*cam.z*k,0,0,dpr*cam.z*k,Math.round(dpr*(W/2-cam.x*cam.z))*k,Math.round(dpr*(H/2-cam.y*cam.z))*k)}
+function lumFlush(blink){if(!lights.length)return;const A=.4+night*.5,ha=night*.8/A,ta=Math.min(1,.75/A);
+  for(const [x,y,k] of lights){if(k=='h'){lum.globalAlpha=ha;lum.drawImage(DOT,0,0,32,32,x-2.1,y-2.1,4.2,4.2);lum.globalAlpha=1}else if(k=='t'){lum.globalAlpha=ta;lum.drawImage(DOT,0,32,32,32,x-1.3,y-1.3,2.6,2.6);lum.globalAlpha=1}else if(k=='f')fires.push([x,y]);
+    else if(k=='w'){lum.fillStyle='rgb(255,220,130)';lum.fillRect(x,y,3,3.5)}
+    else if(k=='l'){lum.globalAlpha=night*.6/A;lum.drawImage(LAMP,x-24,y-6,48,28);lum.globalAlpha=1}
+    else if(k!='b'||blink){lum.fillStyle=k=='r'||k=='b'?'rgb(255,60,60)':'rgb(80,120,255)';lum.beginPath();lum.arc(x,y,2.5,0,7);lum.fill()}}
+  lights.length=0}
 const blit=s=>ctx.drawImage(s.a.p.c,s.a.x,s.a.y,s.a.w,s.a.h,s.x,s.y,s.w,s.h);
-function sprite(i,x,y,t,l){
+// imagem atual do quadrado; pede uma nova quando falta ou ficou velha
+function want(i,x,y,t,l){
   const lit=powered[i]?1:0,n=night>.3?1:0,sc=dpr*cam.z*sprQ,seed=S.seed||0,s=spr.get(i);
   const hard=!s||s.t!=t||s.l!=l||s.seed!=seed;
-  if(hard||s.lit!=lit||s.n!=n||(s.sc!=sc&&now-zoomT>120))queue.push([i,x,y,t,l,lit,n,seed,hard]);
-  if(hard){if(l<10||isRoad(t))paint(i,x,y,t,l);else{raw=1;try{drawTile(x,y)}finally{raw=0}}return} // ainda sem imagem: desenha direto
-  s.f=frame;blit(s);if(s.live)live(i,x,y,t);
+  if(hard||s.lit!=lit||s.n!=n||(s.sc!=sc&&now-zoomT>120)){if(qF[i]!=frame){qF[i]=frame;queue.push([i,x,y,t,l,lit,n,seed,hard])}if(!hard)s.old=1}
+  if(hard)return null;s.f=frame;return s}
+function sprite(i,x,y,t,l){const s=want(i,x,y,t,l);
+  if(!s){if(l<10||isRoad(t))paint(i,x,y,t,l);else{raw=1;try{drawTile(x,y)}finally{raw=0}}return} // ainda sem imagem: desenha direto
+  blit(s);if(s.b&&night>.3)glow(s);extras(s,i,x,y,t)}
+function extras(s,i,x,y,t,lamps){if(s.live)live(i,x,y,t);
   for(const k of s.smk)smoke(...k);
-  for(const k of s.lt)lights.push(k);
-  if(s.b)glows.push(s)}
+  for(const k of s.lt)if(!lamps||k[2]!='l')lights.push(k)}
 // monta as imagens antes do quadro começar: prédio novo primeiro; luz e zoom aos poucos, usando a antiga até lá
 function sprBuild(){const t0=performance.now();if(!queue.length)return;
   for(const pass of[1,0])for(const q of queue){if(!!q[8]!=!!pass)continue;if(performance.now()-t0>(pass?30:5))break;
@@ -982,16 +999,96 @@ function sprBuild(){const t0=performance.now();if(!queue.length)return;
 function makeSprite(i,x,y,t,l){
   const sc=dpr*cam.z*sprQ,big=l==5,[ox,oy]=P(x,y),T=big?-172:l>=10?(isRoad(t)?-22:-42):-SPR_TOP[t][l],mc=ctx,ml=lights;
   // canto em pixel inteiro, para a cópia sair igual ao desenho direto
-  const area=(L,R,B)=>{const X=Math.floor((ox+L)*sc),Y=Math.floor((oy+T)*sc);return {X,Y,w:Math.ceil((R-L)*sc)+1,h:Math.ceil((B-T)*sc)+1}};
-  const open=(a,o)=>{const g=a.p.g;g.save();g.beginPath();g.rect(a.x,a.y,a.w,a.h);g.clip();g.clearRect(a.x,a.y,a.w,a.h);g.setTransform(sc,0,0,sc,a.x-o.X,a.y-o.Y);return g};
-  const o=big?area(-70,82,70):isRoad(t)?area(-34,34,34):l>=10?area(-42,46,40):area(-38,58,38),a=room(o.w,o.h);if(!a)return null;
+  const area=(L,R,B,k=sc)=>{const X=Math.floor((ox+L)*k),Y=Math.floor((oy+T)*k);return {X,Y,k,w:Math.ceil((R-L)*k)+1,h:Math.ceil((B-T)*k)+1}};
+  const open=(a,o)=>{const g=a.p.g;g.save();g.beginPath();g.rect(a.x,a.y,a.w,a.h);g.clip();g.clearRect(a.x,a.y,a.w,a.h);g.setTransform(o.k,0,0,o.k,a.x-o.X,a.y-o.Y);return g};
+  const lim=big?[-70,82,70]:isRoad(t)?[-34,34,34]:l>=10?[-42,46,40]:[-38,58,38],o=area(...lim),a=room(o.w,o.h);if(!a)return null;
   let lt,smk;ctx=open(a,o);lights=[];rec=[];raw=1;
   const still=l>=10&&cam.z<=.8&&(t==PARK||t==PLAZA||t==TREE);rec.still=still; // de longe, parque e praça ficam parados
   try{paint(i,x,y,t,l)}finally{ctx.restore();lt=lights;smk=rec;ctx=mc;lights=ml;rec=null;raw=0}
-  const s={a,b:null,sc,live:l>=10&&!still&&LIVE.has(t),lt:lt.filter(q=>q[2]!='w'),smk,x:o.X/sc,y:o.Y/sc,w:o.w/sc,h:o.h/sc},ws=lt.filter(q=>q[2]=='w');
-  if(ws.length){const o2=big?area(-68,68,68):area(-36,36,36),b=room(o2.w,o2.h);if(!b){unslot(a);return null}
-    const g=open(b,o2);g.fillStyle='rgb(255,220,130)';for(const q of ws)g.fillRect(q[0],q[1],3,3.5);g.restore();s.b=b;s.gx=o2.X/sc;s.gy=o2.Y/sc;s.gw=o2.w/sc;s.gh=o2.h/sc}
-  drop(i);spr.set(i,s);return s}
+  const s={a,b:null,sc,live:l>=10&&!still&&LIVE.has(t),lt:lt.filter(q=>q[2]!='w'&&q[2]!='o'),smk,x:o.X/sc,y:o.Y/sc,w:o.w/sc,h:o.h/sc},ws=lt.filter(q=>q[2]=='w'||q[2]=='o');
+  // imagem das luzes: silhueta preta (tapa o que está atrás; o chão fica de fora) com as janelas por cima
+  if(ws.length||night>.3&&!isRoad(t)&&t!=TREE&&t!=PARK&&t!=PLAZA){const k=dpr>1.5?sc/2:sc,o2=area(...lim,k),b=room(o2.w,o2.h);if(!b){unslot(a);return null}
+    const g=open(b,o2),d=big?2:1;g.drawImage(a.p.c,a.x,a.y,a.w,a.h,s.x,s.y,s.w,s.h);g.globalCompositeOperation='source-in';g.fillStyle='#000';g.fillRect(s.x,s.y,s.w,s.h);
+    g.globalCompositeOperation='destination-out';g.beginPath();g.moveTo(ox,oy-1);g.lineTo(ox+32*d+2,oy+16*d);g.lineTo(ox,oy+32*d+1);g.lineTo(ox-32*d-2,oy+16*d);g.fill();
+    g.globalCompositeOperation='source-over';for(const q of ws)if(q[2]=='o'){g.fillStyle='#000';g.beginPath();for(const p of q[0])g.lineTo(...p);g.fill()}else{g.fillStyle='rgb(255,220,130)';g.fillRect(q[0],q[1],3,3.5)}g.restore();s.b=b;s.gx=o2.X/k;s.gy=o2.Y/k;s.gw=o2.w/k;s.gh=o2.h/k}
+  s.i=i;drop(i);spr.set(i,s);return s}
+// ---- faixas: até 8 quadrados da mesma diagonal viram uma imagem só (de longe são milhares de cópias por quadro) ----
+const segs=new Map(),segPg=[],SEG_MAX=PG_MAX>6?8:4;let segQ=[],segWipe=0,segFull=-999,segUse=0;
+// o que o quadrado põe na faixa: número da imagem, -2 nada (água), -3 só o chão, -1 não dá para juntar
+function segKey(i,x,y,t){if(t==WATER)return -2;if(isRoad(t))return 10+nbMask(x,y,ROADS);
+  const p=S.part[i];if(p>=0)return x==p%N+1&&y==(p/N|0)+1?5:-3;
+  if(S.fire[i])return -1;if(t==G)return -3;
+  if(SERV.has(t)||t==TREE&&cam.z<=.8)return 10+(t==BUS?busQ():SERV.has(t)&&t!=PARK?0:nbMask(x,y,LEISURE));
+  return ZONE(t)&&S.lv[i]&&powered[i]?S.lv[i]:-1}
+function dropSeg(k){const g=segs.get(k);if(g){unslot(g.a);unslot(g.b);segs.delete(k)}}
+function segRoom(w,h){let a=slot(w,h,segPg,SEG_MAX);if(a)return a;
+  for(const [k,g] of segs)if(g.f<frame-1)dropSeg(k);
+  if(a=slot(w,h,segPg,SEG_MAX))return a;
+  // cheio: arruma as folhas uma vez por zoom; se ainda não couber, fica com as faixas que já tem
+  if(segWipe!=cam.z){segWipe=cam.z;segs.clear();for(const p of segPg){p.live=p.y=0;p.sh=[];p.free={}}return slot(w,h,segPg,SEG_MAX)}
+  segFull=frame;return null}
+// desenha a faixa; devolve false se ela ainda não existe (aí vai quadrado por quadrado)
+const sI=[],sX=[],sK=[],sS=[];
+function drawSeg(s,x0,x1){const key=s*8+(x0>>3),n=x1-x0+1,seed=S.seed||0;let ready=true,g=segs.get(key);
+  for(let j=0;j<n;j++){const x=x0+j,y=s-x,i=idx(x,y),t=S.map[i],k=segKey(i,x,y,t);if(k==-1)return false;
+    sI[j]=i;sX[j]=t*64+k;sK[j]=k;sS[j]=null;
+    if(k>0){const a=k==5?S.part[i]:i,q=want(a,a%N,a/N|0,t,k);if(!q)return false;sS[j]=q;if(q.old)ready=false}}
+  let same=!!g&&g.seed==seed,fresh=same;if(same)for(let j=0;j<n;j++){if(g.k[j]!=sX[j]){same=fresh=false;break}if(g.r[j]!=sS[j])fresh=false}
+  if(!same||!fresh&&ready)segQ.push([key,s,x0,n,seed,sX.slice(0,n),sS.slice(0,n),!same]);
+  if(!same)return false;
+  g.f=frame;if(g.a)blit(g);if(g.b&&night>.3)glow(g);
+  for(let j=0;j<n;j++)if(sS[j]){const k=sK[j],i=k==5?S.part[sI[j]]:sI[j];extras(sS[j],i,i%N,i/N|0,S.map[i],1)}
+  return true}
+// monta as faixas antes do quadro começar, com limite de tempo
+function segBuild(){if(!segQ.length)return;if(frame-segFull<300&&segWipe==cam.z){segQ=[];return}const t0=performance.now(),sc=dpr*cam.z*sprQ;
+  for(const pass of[1,0])for(const [key,s,x0,n,seed,ks,rs,hard] of segQ){if(!!hard!=!!pass)continue;if(performance.now()-t0>(pass?8:4))break;
+    if((S.seed||0)!=seed)continue;
+    let ok=1,L=1e9,T=1e9,Rr=-1e9,B=-1e9,l=1e9,t=1e9,r=-1e9,b=-1e9;
+    for(let j=0;j<n;j++){const x=x0+j,q=rs[j],i=idx(x,s-x);if(S.map[i]!=ks[j]+3>>6){ok=0;break}
+      if((ks[j]+3&63)!=1){const [px,py]=P(x,s-x);L=Math.min(L,px-34);Rr=Math.max(Rr,px+34);T=Math.min(T,py-2);B=Math.max(B,py+34)}
+      if(q){if(spr.get(q.i)!=q){ok=0;break}L=Math.min(L,q.x);Rr=Math.max(Rr,q.x+q.w);T=Math.min(T,q.y);B=Math.max(B,q.y+q.h);
+        if(q.b){l=Math.min(l,q.gx);r=Math.max(r,q.gx+q.gw);t=Math.min(t,q.gy);b=Math.max(b,q.gy+q.gh)}
+        for(const k of q.lt)if(k[2]=='l'){l=Math.min(l,k[0]-24);r=Math.max(r,k[0]+24);t=Math.min(t,k[1]-6);b=Math.max(b,k[1]+22)}}}
+    if(!ok)continue;
+    const g={a:null,b:null,k:ks,r:rs,seed,f:frame};
+    const make=(L,T,Rr,B,fn,sc)=>{const X=Math.floor(L*sc+.01),Y=Math.floor(T*sc+.01),w=Math.ceil((Rr*sc-X)/32)*32,h=Math.ceil((B*sc-Y)/16)*16;if(w>PG||h>PG)return null;const a=segRoom(w,h);if(!a)return null;
+      const c=a.p.g,mc=ctx;c.save();c.beginPath();c.rect(a.x,a.y,w,h);c.clip();c.clearRect(a.x,a.y,w,h);c.setTransform(sc,0,0,sc,a.x-X,a.y-Y);ctx=c;try{fn()}finally{ctx=mc;c.restore()}
+      return {a,x:X/sc,y:Y/sc,w:w/sc,h:h/sc}};
+    dropSeg(key);
+    if(L<1e9){const m=make(L,T,Rr,B,()=>{for(let j=0;j<n;j++){const x=x0+j,y=s-x,k=(ks[j]+3&63)-3,t=ks[j]+3>>6;
+        if(k==-3&&t==G)drawTile(x,y);else if(k==-3||k==5)diamond(x,y,ZGC(t,5));if(rs[j])blit(rs[j])}},sc);
+      if(!m)break;Object.assign(g,m)}
+    if(l<1e9){const m=make(l,t,r,b,()=>{for(const q of rs)if(q&&q.b)ctx.drawImage(q.b.p.c,q.b.x,q.b.y,q.b.w,q.b.h,q.gx,q.gy,q.gw,q.gh);
+        ctx.globalAlpha=.667;for(const q of rs)if(q)for(const k of q.lt)if(k[2]=='l')ctx.drawImage(LAMP,k[0]-24,k[1]-6,48,28);ctx.globalAlpha=1},dpr>1.5?sc/2:sc);
+      if(!m){unslot(g.a);break}g.b=m.a;g.gx=m.x;g.gy=m.y;g.gw=m.w;g.gh=m.h}
+    segs.set(key,g)}
+  segQ=[]}
+// ---- água: fica no chão, então é desenhada toda de uma vez antes da cidade ----
+const WB=16,wetWas=new Uint8Array(N*N).fill(2);let wetCh=[];
+function wetBuild(){let ch=0;for(let i=0;i<N*N;i++){const w=isWet(S.map[i])?1:0;if(wetWas[i]!=w){wetWas[i]=w;ch=1}}if(!ch)return;
+  const M=(p,...q)=>{p.moveTo(...q[0]);for(let k=1;k<q.length;k++)p.lineTo(...q[k]);p.closePath()},land=(x,y)=>inb(x,y)&&!wetWas[idx(x,y)];wetCh=[];
+  for(let by=0;by<N;by+=WB)for(let bx=0;bx<N;bx+=WB){const c={base:new Path2D(),sh:new Path2D(),bn:new Path2D(),bw:new Path2D(),fo:[...Array(8)].map(()=>null),t:[],x0:1e9,x1:-1e9,y0:1e9,y1:-1e9};
+    for(let y=by;y<by+WB;y++){let run=-1;for(let x=bx;x<=bx+WB;x++){const w=x<bx+WB&&wetWas[idx(x,y)];
+      if(w&&run<0)run=x;if(!w&&run>=0){M(c.base,P(run,y),P(x,y),P(x,y+1),P(run,y+1));run=-1}if(!w)continue;
+      const n=land(x,y-1),s=land(x,y+1),o=land(x-1,y),e=land(x+1,y),[px,py]=P(x+.5,y+.5);c.t.push([px,py,rnd(idx(x,y)+(S.seed||0)),idx(x,y),n||s||o||e]);
+      c.x0=Math.min(c.x0,px);c.x1=Math.max(c.x1,px);c.y0=Math.min(c.y0,py);c.y1=Math.max(c.y1,py);
+      if(n)M(c.sh,P(x,y),P(x+1,y),P(x+1,y+.16),P(x,y+.16));if(s)M(c.sh,P(x,y+.84),P(x+1,y+.84),P(x+1,y+1),P(x,y+1));
+      if(o)M(c.sh,P(x,y),P(x+.16,y),P(x+.16,y+1),P(x,y+1));if(e)M(c.sh,P(x+.84,y),P(x+1,y),P(x+1,y+1),P(x+.84,y+1));
+      if(n||s||o||e){const f=c.fo[Math.floor((x+y)%6.2832/6.2832*8)]??=new Path2D(),L=(p,q,m)=>{f.moveTo(p[0],p[1]+m);f.lineTo(q[0],q[1]+m)};
+        if(n)L(P(x,y),P(x+1,y),3);if(s)L(P(x,y+1),P(x+1,y+1),0);if(o)L(P(x,y),P(x,y+1),3);if(e)L(P(x+1,y),P(x+1,y+1),0)}
+      const D=p=>[p[0],p[1]+3];if(n)M(c.bn,P(x,y),P(x+1,y),D(P(x+1,y)),D(P(x,y)));if(o)M(c.bw,P(x,y),P(x,y+1),D(P(x,y+1)),D(P(x,y)))}}
+    if(c.t.length)wetCh.push(c)}}
+function drawWater(x0,y0,x1,y1){wetBuild();const vis=wetCh.filter(c=>c.x1>x0-40&&c.x0<x1+40&&c.y1>y0-20&&c.y0<y1+20),det=cam.z>.8;if(!vis.length)return;
+  ctx.fillStyle='#2f86c4';for(const c of vis)ctx.fill(c.base);
+  ctx.fillStyle='rgba(110,190,230,.55)';for(const c of vis)ctx.fill(c.sh);
+  ctx.lineWidth=1;for(let k=0;k<8;k++){ctx.strokeStyle=`rgba(255,255,255,${.35+.25*Math.sin(now/600+(k+.5)/8*6.2832)})`;for(const c of vis)if(c.fo[k])ctx.stroke(c.fo[k])}
+  ctx.fillStyle='#7a6146';for(const c of vis)ctx.fill(c.bn);ctx.fillStyle='#8a6e50';for(const c of vis)ctx.fill(c.bw);
+  // ondas e brilhos
+  ctx.strokeStyle='rgba(255,255,255,.3)';ctx.lineWidth=.9;for(const c of vis){ctx.beginPath();for(const [cx,cy,r] of c.t){if(cx<x0-40||cx>x1+40||cy<y0-20||cy>y1+20)continue;
+    for(let k=0;k<2;k++){const ph=(now/2600+r*3+k*.5)%1,wx=cx-10+ph*18+k*4,wy=cy-4+k*6+r*2;ctx.moveTo(wx,wy);ctx.quadraticCurveTo(wx+2.5,wy-1.6,wx+5,wy)}}ctx.stroke()}ctx.lineWidth=1;
+  if(det)for(const c of vis)for(const [cx,cy,r,i,edge] of c.t){if(cx<x0-40||cx>x1+40||cy<y0-20||cy>y1+20)continue;
+    const g=(now/900+r*10)%3;if(g<1){ctx.fillStyle=`rgba(255,255,255,${.7*Math.sin(g*Math.PI)})`;const gx=cx-8+r*16,gy=cy-3+rnd(i*7)*6;ctx.fillRect(gx-1.2,gy-.3,2.4,.6);ctx.fillRect(gx-.3,gy-1.2,.6,2.4)}
+    if(r>.9&&S.kind!='litoral'&&S.kind!='ilhas'&&!edge){ctx.fillStyle='#4f8f3f';ctx.beginPath();ctx.ellipse(cx+5,cy+2,2.6,1.3,0,0,7);ctx.fill();ctx.fillStyle='#ff9ec4';ctx.fillRect(cx+4.5,cy+.8,1.2,1.2)}}}
 // clarão dos postes: uma imagem só, em vez de um degradê por luz
 const LAMP=(()=>{const c=document.createElement('canvas');c.width=192;c.height=112;const g=c.getContext('2d');g.scale(4,4);const q=g.createRadialGradient(24,6,0,24,14,22);
   q.addColorStop(0,'rgba(255,230,150,1)');q.addColorStop(1,'rgba(255,230,150,0)');g.fillStyle=q;g.beginPath();g.ellipse(24,14,24,14,0,0,7);g.fill();return c})();
@@ -1022,21 +1119,7 @@ function live(i,x,y,t){
 function drawTile(x,y){
   const i=idx(x,y),t=S.map[i],l=S.lv[i],r=rnd(i+(S.seed||0));
   const [cx,cy]=P(x+.5,y+.5);
-  if(isWet(t)){const det=cam.z>.8,lw=(dx,dy)=>{const n=get(x+dx,y+dy);return !isWet(n)&&n!=-1};
-    diamond(x,y,'#2f86c4');
-    const E={n:[P(x,y),P(x+1,y)],s:[P(x,y+1),P(x+1,y+1)],w:[P(x,y),P(x,y+1)],e:[P(x+1,y),P(x+1,y+1)]},nb={n:lw(0,-1),s:lw(0,1),w:lw(-1,0),e:lw(1,0)};
-    // água rasa e espuma junto às margens
-    const sh={n:[P(x,y),P(x+1,y),P(x+1,y+.16),P(x,y+.16)],s:[P(x,y+.84),P(x+1,y+.84),P(x+1,y+1),P(x,y+1)],w:[P(x,y),P(x+.16,y),P(x+.16,y+1),P(x,y+1)],e:[P(x+.84,y),P(x+1,y),P(x+1,y+1),P(x+.84,y+1)]};
-    for(const d in nb)if(nb[d])poly(sh[d],'rgba(110,190,230,.55)');
-    const fo=.35+.25*Math.sin(now/600+x+y);ctx.strokeStyle=`rgba(255,255,255,${fo})`;ctx.lineWidth=1;ctx.beginPath();for(const d in nb)if(nb[d]){const [p,q]=E[d],m=d=='n'||d=='w'?3:0;ctx.moveTo(p[0],p[1]+m);ctx.lineTo(q[0],q[1]+m)}ctx.stroke();
-    // barranco nas margens de trás (água mais baixa que a terra)
-    if(nb.n)poly([E.n[0],E.n[1],[E.n[1][0],E.n[1][1]+3],[E.n[0][0],E.n[0][1]+3]],'#7a6146');
-    if(nb.w)poly([E.w[0],E.w[1],[E.w[1][0],E.w[1][1]+3],[E.w[0][0],E.w[0][1]+3]],'#8a6e50');
-    // ondas e brilhos
-    ctx.strokeStyle='rgba(255,255,255,.3)';ctx.lineWidth=.9;ctx.beginPath();for(let k=0;k<2;k++){const ph=(now/2600+r*3+k*.5)%1,wx=cx-10+ph*18+k*4,wy=cy-4+k*6+r*2;ctx.moveTo(wx,wy);ctx.quadraticCurveTo(wx+2.5,wy-1.6,wx+5,wy)}ctx.stroke();ctx.lineWidth=1;
-    if(det){const g=(now/900+r*10)%3;if(g<1){ctx.fillStyle=`rgba(255,255,255,${.7*Math.sin(g*Math.PI)})`;const gx=cx-8+r*16,gy=cy-3+rnd(i*7)*6;ctx.fillRect(gx-1.2,gy-.3,2.4,.6);ctx.fillRect(gx-.3,gy-1.2,.6,2.4)}
-      if(r>.9&&S.kind!='litoral'&&S.kind!='ilhas'&&!nb.n&&!nb.s&&!nb.e&&!nb.w){ctx.fillStyle='#4f8f3f';ctx.beginPath();ctx.ellipse(cx+5,cy+2,2.6,1.3,0,0,7);ctx.fill();ctx.fillStyle='#ff9ec4';ctx.fillRect(cx+4.5,cy+.8,1.2,1.2)}}
-    if(t==WATER)return}
+  if(t==WATER)return; // desenhada antes, em drawWater
   if(isRoad(t)){sprite(i,x,y,t,10+nbMask(x,y,ROADS));return}
   if(!raw&&!S.fire[i]&&(SERV.has(t)||t==TREE&&cam.z<=.8)){sprite(i,x,y,t,10+(t==BUS?busQ():SERV.has(t)&&t!=PARK?0:nbMask(x,y,LEISURE)));return}
   if(ZONE(t)&&l&&S.part[i]<0&&!S.fire[i]){sprite(i,x,y,t,l);if(!powered[i]&&(now/500|0)%2){ctx.font='12px sans-serif';ctx.fillText('⚡',cx-6,cy-30-l*6)}return}
@@ -1247,7 +1330,17 @@ const TINT='#2e3d4f';
 // distância do meio da pista, passando aos poucos de um tipo de via para o outro
 const carOff=(c,t)=>isAve(t)?(c.ln?.29:.11):.17,pedOff=(p,t)=>t==AVE?.47:t==ABR?.4:t==BRIDGE?.33:.42;
 const sideOff=(a,fn)=>{const p=fn(a,get(a.x,a.y)),q=fn(a,get(a.x+a.dx,a.y+a.dy));return p+(q-p)*a.t};
-function drawCar(c){const [x,y]=agentPos(c,sideOff(c,carOff)),L=c.L,big=c.k=='bus'||c.k=='truck',hw=big?.11:.095,det=cam.z>.8;
+const carPg=document.createElement('canvas'),carAt=new Map();let carSc=0;carPg.width=carPg.height=1024;carPg.addEventListener('contextrestored',()=>carAt.clear());
+function drawCar(c){if(cam.z>.8||c.wait>0||cam.z!=zoomS||now-zoomT<120)return carShape(c);
+  const [x,y]=agentPos(c,sideOff(c,carOff)),[sx,sy]=P(x,y),lit=night>.3?1:0,sc=dpr*cam.z,cw=Math.ceil(56*sc),ch=Math.ceil(42*sc),nx=1024/cw|0;
+  if(carSc!=sc){carSc=sc;carAt.clear()}
+  const key=c.k+c.c+(c.taxi?1:0)+c.dx+c.dy+lit;let e=carAt.get(key);
+  if(!e){const n=carAt.size;if(n>=nx*(1024/ch|0))return carShape(c);e={x:n%nx*cw,y:(n/nx|0)*ch,l:[]};const mc=ctx,ml=lights;ctx=carPg.getContext('2d');lights=e.l;
+    // desenhado no ponto (0,0) do mundo, no centro da casa
+    ctx.save();ctx.beginPath();ctx.rect(e.x,e.y,cw,ch);ctx.clip();ctx.clearRect(e.x,e.y,cw,ch);ctx.setTransform(sc,0,0,sc,e.x+28*sc,e.y+26*sc);
+    try{carShape(c,0,0)}finally{ctx.restore();ctx=mc;lights=ml}carAt.set(key,e)}
+  ctx.drawImage(carPg,e.x,e.y,cw,ch,sx-28,sy-26,cw/sc,ch/sc);for(const l of e.l)lights.push([l[0]+sx,l[1]+sy,l[2]])}
+function carShape(c,...at0){const [x,y]=at0.length?at0:agentPos(c,sideOff(c,carOff)),L=c.L,big=c.k=='bus'||c.k=='truck',hw=big?.11:.095,det=cam.z>.8;
   const [sx,sy]=P(x,y);ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(sx+2,sy+1,L*30,L*16,0,0,7);ctx.fill();
   const at=(a,b,z)=>{const [px,py]=P(x+(c.dx?c.dx*a:b),y+(c.dy?c.dy*a:b));return [px,py-z]};
   for(const a of[-L*.62,L*.62])for(const b of[-hw*1.02,hw*1.02]){const [wx,wy]=at(a,b,1);ctx.fillStyle='#151515';ctx.beginPath();ctx.ellipse(wx,wy,1.8,1.3,0,0,7);ctx.fill();if(det){ctx.fillStyle='#8d949b';ctx.beginPath();ctx.ellipse(wx,wy,.7,.5,0,0,7);ctx.fill()}}
@@ -1276,7 +1369,7 @@ let last=performance.now();
 function draw(){
   now=performance.now();const rdt=Math.min(.1,(now-last)/1000);last=now;const dt=rdt*(speed||0);
   S.clock=(S.clock||0)+dt;const tod=(S.clock/90)%1;night=Math.max(0,Math.min(1,(-Math.cos(tod*Math.PI*2)+.15)/.7));
-  updateAgents(dt*1.5);disasterUpdate(dt);lights=[];glows=[];frame++;if(cam.z!=zoomS){zoomS=cam.z;zoomT=now;sprQ=1;wipeF=-999}sprBuild();
+  updateAgents(dt*1.5);disasterUpdate(dt);lights=[];fires=[];frame++;const blink=(now/600|0)%2;if(cam.z!=zoomS){zoomS=cam.z;zoomT=now;sprQ=1;wipeF=-999}sprBuild();segBuild();
   const shk=now<D.shake?D.shakeAmp*((D.shake-now)/1500>1?1:(D.shake-now)/1500):0,shx=(Math.random()-.5)*shk,shy=(Math.random()-.5)*shk;cam.x+=shx;cam.y+=shy;
   ctx.setTransform(dpr,0,0,dpr,0,0);const gr=ctx.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#1c3346');gr.addColorStop(1,'#0f1a24');ctx.fillStyle=gr;ctx.fillRect(0,0,W,H);
   const wt=()=>ctx.setTransform(dpr*cam.z,0,0,dpr*cam.z,Math.round(dpr*(W/2-cam.x*cam.z)),Math.round(dpr*(H/2-cam.y*cam.z)));wt();
@@ -1285,9 +1378,14 @@ function draw(){
   const at={};const put=(a,kind)=>{const k=(a.x+Math.round(a.dx*a.t))+','+(a.y+Math.round(a.dy*a.t));(at[k]=at[k]||[]).push([a,kind])};
   cars.forEach(c=>put(c,0));peds.forEach(p=>put(p,1));
   const tiles=new Set(selTiles().map(([x,y])=>x+','+y));
-  for(let s=0;s<2*N-1;s++)for(let x=Math.max(0,s-N+1);x<=Math.min(N-1,s);x++){const y=s-x;const [px,py]=P(x+.5,y+.5);
-    if(px<wx0-80||px>wx1+80||py<wy0-20||py>wy1+140)continue;
-    drawTile(x,y);
+  drawWater(wx0,wy0,wx1,wy1);lumStart();
+  const joined=cam.z<=1.2&&W*H/cam.z/cam.z>8e5; // com poucos quadrados na tela não compensa
+  if(joined)segUse=now;else if(segPg.length&&now-segUse>3000){segs.clear();for(const p of segPg)p.c.width=p.c.height=0;segPg.length=0} // devolve a memória
+  for(let s=0;s<2*N-1;s++){const py=(s+1)*HH;if(py<wy0-20||py>wy1+140)continue;
+   const xa=Math.max(0,s-N+1,Math.ceil((wx0-80)/64+s/2)),xb=Math.min(N-1,s,Math.floor((wx1+80)/64+s/2));
+   for(let b=xa>>3;b<=xb>>3;b++){const x0=Math.max(0,s-N+1,b*8),x1=Math.min(N-1,s,b*8+7),seg=joined&&drawSeg(s,x0,x1);
+   for(let x=Math.max(xa,x0);x<=Math.min(xb,x1);x++){const y=s-x;
+    if(!seg)drawTile(x,y);
     const i=idx(x,y),t=S.map[i];
     if(view==1&&conducts(t))diamond(x,y,powered[i]?'rgba(255,220,0,.35)':'rgba(255,40,40,.4)');
     if(view==2&&wconducts(t))diamond(x,y,watered[i]?'rgba(40,140,255,.4)':'rgba(255,40,40,.35)');
@@ -1297,7 +1395,7 @@ function draw(){
     if(view==5&&edu[i]>0)diamond(x,y,`rgba(180,90,255,${Math.min(.5,edu[i]*.35)})`);
     if(tiles.has(x+','+y))diamond(x,y,canPlace(x,y)?'rgba(255,255,255,.35)':'rgba(255,60,60,.35)','#fff');
     const ag=at[x+','+y];if(ag)for(const [a,k] of ag)k?drawPed(a):drawCar(a);
-  }
+  }}lumFlush(blink)}
   disasterDraw();
   // efeitos de poeira
   fx=fx.filter(e=>now-e.t<700);for(const e of fx){if(now<e.t)continue;const k=(now-e.t)/700,[ex,ey]=P(e.x,e.y);ctx.fillStyle=`rgba(230,220,200,${.6*(1-k)})`;
@@ -1310,15 +1408,8 @@ function draw(){
   if(night>0){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle=`rgba(12,20,60,${night*.55})`;ctx.fillRect(0,0,W,H);
     wt()}
   ctx.globalCompositeOperation='lighter';
-  ctx.globalAlpha=.4+night*.5;for(const s of glows)ctx.drawImage(s.b.p.c,s.b.x,s.b.y,s.b.w,s.b.h,s.gx,s.gy,s.gw,s.gh);ctx.globalAlpha=1;
-  const blink=(now/600|0)%2;
-  for(const [lx,ly,k] of lights){if(k=='b'&&!blink)continue;
-    if(k=='w'){ctx.fillStyle=`rgba(255,220,130,${.4+night*.5})`;ctx.fillRect(lx,ly,3,3.5)}
-    else if(k=='l'){ctx.globalAlpha=night*.6;ctx.drawImage(LAMP,lx-24,ly-6,48,28);ctx.globalAlpha=1}
-    else if(k=='h'){ctx.fillStyle=`rgba(255,240,180,${night*.8})`;ctx.beginPath();ctx.arc(lx,ly,2,0,7);ctx.fill()}
-    else if(k=='f'){const g=ctx.createRadialGradient(lx,ly,0,lx,ly,40);g.addColorStop(0,'rgba(255,140,40,.5)');g.addColorStop(1,'rgba(255,140,40,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(lx,ly,40,0,7);ctx.fill()}
-    else if(k=='t'){ctx.fillStyle='rgba(255,45,45,.75)';ctx.beginPath();ctx.arc(lx,ly,1.2,0,7);ctx.fill()}
-    else{ctx.fillStyle=k=='r'||k=='b'?'rgba(255,60,60,.9)':'rgba(80,120,255,.9)';ctx.beginPath();ctx.arc(lx,ly,2.5,0,7);ctx.fill()}}
+  lumFlush(blink);ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=.4+night*.5;ctx.drawImage(lum.canvas,0,0,cv.width,cv.height);ctx.globalAlpha=1;wt();
+  for(const [lx,ly] of fires){const g=ctx.createRadialGradient(lx,ly,0,lx,ly,40);g.addColorStop(0,'rgba(255,140,40,.5)');g.addColorStop(1,'rgba(255,140,40,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(lx,ly,40,0,7);ctx.fill()}
   ctx.globalCompositeOperation='source-over';
   if(hover&&!sel&&tool!='pan'&&matchMedia('(hover:hover)').matches){const [hx,hy]=toTile(...hover);if(inb(hx,hy)){ctx.lineWidth=2/cam.z;diamond(hx,hy,null,'#fff');ctx.lineWidth=1}}
   cam.x-=shx;cam.y-=shy;
